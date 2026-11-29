@@ -74,7 +74,8 @@ def gorro(w, h):
 
 def com_gorro(logo, opacidade_sombra=0.45):
     """Põe o gorro no A de um logo 1200x521 (mesmo desenho do Brand Book)."""
-    g = gorro(205, 150).rotate(-12, resample=Image.BICUBIC, expand=True)
+    # Quadro com folga à direita: o pompom passa de x=205 e saía cortado (dono, 29/11).
+    g = gorro(232, 150).rotate(-12, resample=Image.BICUBIC, expand=True)
     # Sombra suave embaixo do gorro, pra descolar do fundo.
     sombra = Image.new("RGBA", g.size, (0, 0, 0, 0))
     sombra.putalpha(g.split()[3].point(lambda a: int(a * opacidade_sombra)))
