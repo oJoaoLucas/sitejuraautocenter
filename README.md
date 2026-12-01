@@ -37,7 +37,7 @@ O calendário todo mora em [`src/lib/epoca.ts`](src/lib/epoca.ts), com testes em
 
 ---
 
-## 🖤 Black November
+## Black November
 
 <p align="center">
   <img src="docs/vitrine/black-desktop.webp" alt="Página inicial na Black November" width="100%" />
@@ -56,7 +56,7 @@ O calendário todo mora em [`src/lib/epoca.ts`](src/lib/epoca.ts), com testes em
 
 ---
 
-## 🎄 Natal: revisão de fim de ano
+## Natal: revisão de fim de ano
 
 <p align="center">
   <img src="docs/vitrine/natal-desktop.webp" alt="Página inicial no Natal, com gorro no logo e pisca-pisca" width="100%" />
