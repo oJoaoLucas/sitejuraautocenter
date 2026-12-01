@@ -1,90 +1,131 @@
-# Jura Auto Center
+<div align="center">
 
-Site institucional do Jura Auto Center (Araras/SP) — Next.js 16 (App Router),
-React 19, Tailwind v4. Estático: sem backend, sem banco, sem autenticação.
-O único "formulário" do site (orçamento de pneu) não envia nada a nenhum
-servidor — só monta uma mensagem e abre o WhatsApp com ela pronta.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo/jura-branco.png" />
+  <img src="public/logo/jura-original.png" alt="Jura Auto Center" width="220" />
+</picture>
+
+# Jura Auto Center — site oficial
+
+**Pneu, freio e suspensão em Araras/SP.** Um site rápido, feito pra virar conversa no WhatsApp,<br/>
+que **troca de roupa sozinho conforme a época do ano**: Black November, Natal, Ano Novo e volta das férias.
+
+[**juraautocenter.com.br**](https://juraautocenter.com.br)
+
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs&logoColor=white) ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white) ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white) ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-f38020?logo=cloudflare&logoColor=white) ![100% estático](https://img.shields.io/badge/site-100%25%20est%C3%A1tico-c8102e)
+
+</div>
+
+---
+
+## Um site, várias estações
+
+O site lê a data e muda **faixa do topo, primeira tela, logo e chamadas** no dia certo, sem precisar publicar de novo.
+Passou a campanha, ele volta ao normal sozinho.
+
+| Quando | Campanha | O que muda |
+|---|---|---|
+| 01/11 → 30/11 | **Black November** | Faixa "Pedir preço", selo da Black e pneus da promoção no orçamento |
+| 01/12 → 17/12 | **Vai viajar?** | Logo com gorro, pisca-pisca, "Revisão de fim de ano" e checklist antes de viajar |
+| 18/12 → 24/12 | **Última semana** | "Ainda dá tempo de revisar antes do Natal" |
+| 25/12 | **Feliz Natal** | Faixa só de recado, sem botão |
+| 26/12 → 31/12 | **Boas festas** | Clima de fim de ano |
+| 01/01 → 06/01 | **Feliz 2027** | Virada do ano |
+| 07/01 → 20/01 | **Voltou de viagem?** | Chamada pra conferir alinhamento e pneus depois da estrada |
+
+O calendário todo mora em [`src/lib/epoca.ts`](src/lib/epoca.ts), com testes em [`tests/epoca.test.mjs`](tests/epoca.test.mjs).
+
+---
+
+## 🖤 Black November
+
+<p align="center">
+  <img src="docs/vitrine/black-desktop.webp" alt="Página inicial na Black November" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td width="62%"><img src="docs/vitrine/black-pneus.webp" alt="Página de pneus com o orçamento da Black November" /></td>
+    <td width="38%" align="center"><img src="docs/vitrine/black-celular.webp" alt="Black November no celular" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Página de pneus: a medida da promoção vira botão e preenche o orçamento</sub></td>
+    <td align="center"><sub>No celular</sub></td>
+  </tr>
+</table>
+
+---
+
+## 🎄 Natal: revisão de fim de ano
+
+<p align="center">
+  <img src="docs/vitrine/natal-desktop.webp" alt="Página inicial no Natal, com gorro no logo e pisca-pisca" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td width="62%"><img src="docs/vitrine/natal-checklist.webp" alt="Checklist antes de viajar com a árvore de pneus" /></td>
+    <td width="38%" align="center"><img src="docs/vitrine/natal-celular.webp" alt="Natal no celular" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Checklist antes de viajar, com a árvore de pneus</sub></td>
+    <td align="center"><sub>No celular</sub></td>
+  </tr>
+</table>
+
+---
+
+## O que o site faz
+
+- **Orçamento que vira WhatsApp.** O cliente informa a medida do pneu (ou avisa que vai mandar foto) e a quantidade,
+  e o site abre o WhatsApp com a mensagem pronta. Nada é enviado pra servidor nenhum.
+- **Uma página por serviço:** pneus, freios, suspensão, alinhamento e balanceamento, troca de óleo e revisão,
+  cada uma com como funciona, avaliações e dúvidas frequentes.
+- **Prova social na primeira tela:** nota 4,9 no Google com mais de 300 avaliações e mais de 10 mil carros atendidos.
+- **Rápido de verdade:** export estático, fotos pré-otimizadas em WebP com `srcset`, sem banco e sem backend.
+- **Privacidade levada a sério:** aviso de cookies com Aceitar e Recusar, mapa só depois do aceite, medição de
+  anúncios sem personalização e política de privacidade que descreve o que o site realmente faz.
+- **Funciona sem JavaScript:** sem JS, os controles que dependem de script somem e aparece um link direto de contato.
+- **Movimento com respeito:** o pisca-pisca de Natal fica parado pra quem pede menos movimento no sistema.
+- **Fácil de manter:** telefone, endereço, horário, serviços, avaliações e FAQ ficam num arquivo só,
+  [`src/lib/site.ts`](src/lib/site.ts). Mudou ali, mudou no site inteiro.
+
+---
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router) com `output: "export"` |
+| Interface | React 19, Tailwind CSS 4, Motion |
+| Linguagem | TypeScript |
+| Hospedagem | Cloudflare Pages (headers de segurança e CSP em `public/_headers`) |
+| Testes | `node --test` (regras, calendário, consentimento, export) + ESLint + `tsc` |
+
+---
 
 ## Rodando localmente
 
-O `next dev` com Turbopack quebra nesse projeto por causa do `next/font`
-(veja comentário no topo de `next.config.ts`). Use sempre o build de
-produção pra conferir o site:
+O `next dev` com Turbopack quebra nesse projeto por causa do `next/font` (veja o topo de `next.config.ts`).
+Use sempre o build de produção:
 
 ```bash
+npm install
 npm run build
 npx serve out -p 3000
 ```
 
-O `.claude/launch.json` na raiz do projeto já tem essa configuração pronta
-(`jura`, porta 3000).
+**Ver outra estação:** só em `localhost`, dá pra simular o dia pela URL.
 
-## Deploy
-
-Hospedagem: **Cloudflare Pages**. `next.config.ts` usa `output: "export"`
-(gera `out/`) porque o Pages serve arquivo estático, sem o servidor do Next.
-Isso também desliga a otimização do `next/image` — por isso as fotos em
-`public/img/` já saem pré-otimizadas (reamostradas e em WebP) do próprio
-repo, em vez de depender de otimização em runtime.
-
-Security headers e CSP (em `Report-Only`) ficam em `public/_headers`, que o
-Cloudflare Pages lê automaticamente — não em `next.config.ts`, que o export
-estático ignora.
-
-Configuração do projeto no Pages: build `npm run build`, diretório de saída
-`web/out`.
-
-## Imagens responsivas
-
-As fotos e o logo usados pela interface têm variantes em WebP nas pastas
-`public/img/otimizadas/` e `public/logo/otimizadas/`. Os originais e as variantes
-anteriores permanecem intactos. `Foto` usa o manifest gerado e `srcset`,
-inclusive para o logo do cabeçalho e do rodapé. As fotos recebem compressão
-com qualidade 72; o logo usa codificação sem perdas após o redimensionamento.
-
-Para regenerar as variantes a partir dos arquivos originais atuais:
-
-```bash
-npm run imagens:otimizar
-npm run build
+```text
+http://localhost:3000/?data=2026-11-20   → Black November
+http://localhost:3000/?data=2026-12-10   → Natal (Vai viajar?)
+http://localhost:3000/?data=2027-01-10   → Voltou de viagem?
 ```
 
-O script usa Sharp, já instalado como dependência do Next e presente no lockfile;
-nenhuma dependência nova foi adicionada. Ele atualiza apenas os arquivos nas
-pastas de variantes e `src/lib/imagens-otimizadas.json`, verificando que cada
-original conserva seu hash. Não muda enquadramento, cores ou conteúdo das fotos.
+Em produção o parâmetro é ignorado: vale sempre a data de verdade.
 
-## Estrutura
-
-- `src/lib/site.ts` — fonte única de verdade do conteúdo (telefone, endereço,
-  horário, serviços, avaliações, FAQ). Mudou aqui, mudou no site inteiro.
-- `src/components/` — um componente por bloco visual da página.
-- `src/app/` — quatro rotas: `/` (home), `/pneus`, `/historia`, `/privacidade`.
-
-## Privacidade e validação local
-
-A medição do Google Ads vale desde a primeira visita; o mapa começa desativado.
-O aviso tem somente Aceitar e Recusar: aceitar libera o mapa e mantém a medição;
-recusar bloqueia os dois. O aviso fica visível até a pessoa escolher; Aceitar
-e Recusar o fecham. O link Cookies no rodapé reabre
-o mesmo aviso, sem painel de personalização. Escolhas antigas são preservadas
-até a pessoa decidir novamente.
-A preferência `jura-privacidade-v1` expira após 180 dias. O aviso antigo não autoriza
-os recursos novos. Se o armazenamento falhar, a escolha vale só na visita.
-
-O Ads mede desde a primeira visita, com personalização sempre negada. Quem
-recusa não carrega o script nem tem eventos medidos ou guardados para depois.
-Recusar com a tag já carregada nega os usos, tenta remover cookies `_gcl_`
-acessíveis no domínio e recarrega a página. Cookies de outros domínios não
-podem ser apagados pelo site. Configuração real e recebimento no Ads ainda
-precisam ser conferidos após uma publicação autorizada.
-
-Em localhost/loopback ou modo development, a tag continua bloqueada mesmo
-com autorização. Contatos/rotas são simulados no console `[Jura local]`.
-O formulário prepara a mensagem sem abrir conversa na prévia. Mapa pode
-carregar no teste após aceitar os cookies opcionais.
-
-Testes de regras e medição no Node com suporte à importação de TypeScript:
+**Testes:**
 
 ```bash
 npm run build
@@ -93,15 +134,71 @@ npm run lint
 npx tsc --noEmit --incremental false
 ```
 
-Os testes do export leem o HTML de `out/`; gere o build antes de executá-los.
-Sem JavaScript, os controles do formulário ficam desativados no HTML e ocultos
-na interface; um link direto de contato aparece no lugar. A navegação tem links
-visíveis, as respostas de FAQ e diferenciais ficam disponíveis e controles que
-dependem de scripts são ocultados. Mapa e medição permanecem desativados.
+Os testes do export leem o HTML de `out/`, então gere o build antes.
 
-O domínio já está registrado conforme a nota do projeto. As mudanças desta
-rodada ainda são locais. Quatro páginas: `/`, `/pneus`, `/historia` e `/privacidade`.
-A política descreve a implementação, sem afirmar ausência de dados técnicos
-na hospedagem nem anonimato completo dos identificadores de publicidade.
-Prazos internos de conservação dos atendimentos e configurações das contas
-continuam dependentes da operação da oficina.
+---
+
+## Estrutura
+
+```text
+src/
+├── app/          páginas: home, /pneus, /freios, /suspensao, /alinhamento-e-balanceamento,
+│                 /troca-de-oleo, /revisao, /historia, /privacidade
+├── components/   um componente por bloco visual (faixa, Black November, Natal, orçamento…)
+└── lib/
+    ├── site.ts   conteúdo do site inteiro (fonte única)
+    ├── epoca.ts  calendário das campanhas
+    └── promo.ts  pneus da Black November
+public/
+├── img/ e logo/  originais + variantes otimizadas em WebP
+└── _headers      segurança e CSP do Cloudflare Pages
+docs/vitrine/     prints deste README
+```
+
+<details>
+<summary><b>Detalhes técnicos</b> (deploy, imagens e privacidade)</summary>
+
+### Deploy
+
+Cloudflare Pages com build `npm run build` e saída `web/out`. O `output: "export"` gera `out/` porque o Pages serve
+arquivo estático, sem o servidor do Next. Isso também desliga a otimização do `next/image`: por isso as fotos em
+`public/img/` já saem pré-otimizadas do próprio repositório.
+
+Security headers e CSP (em `Report-Only`) ficam em `public/_headers`, que o Cloudflare Pages lê sozinho, e não em
+`next.config.ts`, que o export estático ignora.
+
+### Imagens responsivas
+
+Fotos e logo têm variantes em WebP em `public/img/otimizadas/` e `public/logo/otimizadas/`; os originais ficam
+intactos. O componente `Foto` usa o manifest gerado e `srcset`, inclusive no logo do cabeçalho e do rodapé. Fotos com
+qualidade 72; o logo sem perdas depois de redimensionar. Pra regenerar:
+
+```bash
+npm run imagens:otimizar
+npm run build
+```
+
+O script usa o Sharp que já vem com o Next (nenhuma dependência nova), só mexe nas pastas de variantes e em
+`src/lib/imagens-otimizadas.json`, e confere que cada original manteve o hash.
+
+### Privacidade
+
+- A medição do Google Ads vale desde a primeira visita, sempre com personalização negada; o mapa começa desligado.
+- O aviso tem só **Aceitar** e **Recusar**. Aceitar libera o mapa e mantém a medição; recusar bloqueia os dois, não
+  carrega o script, tenta apagar os cookies `_gcl_` do domínio e recarrega a página.
+- O link **Cookies** no rodapé reabre o mesmo aviso. A escolha (`jura-privacidade-v1`) vale 180 dias; se o
+  armazenamento falhar, vale só na visita.
+- Em `localhost` a tag fica bloqueada mesmo com aceite, e contatos e rotas aparecem só no console como `[Jura local]`.
+
+</details>
+
+---
+
+<div align="center">
+
+**Jura Auto Center** · Av. Loreto, 889 · Araras/SP · desde 2019<br/>
+[Site](https://juraautocenter.com.br) · [Instagram](https://instagram.com/juraautocenter) · [Avaliações no Google](https://www.google.com/maps?cid=1526924904733249290)
+
+<sub>Feito por <a href="https://github.com/oJoaoLucas">João Lucas</a></sub>
+
+</div>
