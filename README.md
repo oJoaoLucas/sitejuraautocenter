@@ -40,13 +40,13 @@ O calendário todo mora em [`src/lib/epoca.ts`](src/lib/epoca.ts), com testes em
 ## Black November
 
 <p align="center">
-  <img src="docs/vitrine/black-desktop.webp" alt="Página inicial na Black November" width="100%" />
+  <img src="docs/prints/black-desktop.webp" alt="Página inicial na Black November" width="100%" />
 </p>
 
 <table>
   <tr>
-    <td width="62%"><img src="docs/vitrine/black-pneus.webp" alt="Página de pneus com o orçamento da Black November" /></td>
-    <td width="38%" align="center"><img src="docs/vitrine/black-celular.webp" alt="Black November no celular" /></td>
+    <td width="62%"><img src="docs/prints/black-pneus.webp" alt="Página de pneus com o orçamento da Black November" /></td>
+    <td width="38%" align="center"><img src="docs/prints/black-celular.webp" alt="Black November no celular" /></td>
   </tr>
   <tr>
     <td align="center"><sub>Página de pneus: a medida da promoção vira botão e preenche o orçamento</sub></td>
@@ -59,13 +59,13 @@ O calendário todo mora em [`src/lib/epoca.ts`](src/lib/epoca.ts), com testes em
 ## Natal: revisão de fim de ano
 
 <p align="center">
-  <img src="docs/vitrine/natal-desktop.webp" alt="Página inicial no Natal, com gorro no logo e pisca-pisca" width="100%" />
+  <img src="docs/prints/natal-desktop.webp" alt="Página inicial no Natal, com gorro no logo e pisca-pisca" width="100%" />
 </p>
 
 <table>
   <tr>
-    <td width="62%"><img src="docs/vitrine/natal-checklist.webp" alt="Checklist antes de viajar com a árvore de pneus" /></td>
-    <td width="38%" align="center"><img src="docs/vitrine/natal-celular.webp" alt="Natal no celular" /></td>
+    <td width="62%"><img src="docs/prints/natal-checklist.webp" alt="Checklist antes de viajar com a árvore de pneus" /></td>
+    <td width="38%" align="center"><img src="docs/prints/natal-celular.webp" alt="Natal no celular" /></td>
   </tr>
   <tr>
     <td align="center"><sub>Checklist antes de viajar, com a árvore de pneus</sub></td>
@@ -152,7 +152,7 @@ src/
 public/
 ├── img/ e logo/  originais + variantes otimizadas em WebP
 └── _headers      segurança e CSP do Cloudflare Pages
-docs/vitrine/     prints deste README
+docs/prints/     prints deste README
 ```
 
 <details>
