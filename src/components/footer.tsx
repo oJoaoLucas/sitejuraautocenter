@@ -134,6 +134,12 @@ export function Footer() {
             </Link>
             {" · "}<PreferenciasCookies className="hover:text-cream" />
           </p>
+          <p className="basis-full text-xs">
+            Site feito pela{" "}
+            <a href="https://j2ldigital.com.br/?utm_source=juraautocenter&utm_medium=rodape" target="_blank" rel="noopener" className="underline underline-offset-2 transition-colors hover:text-jura-text">
+              J2L Digital
+            </a>
+          </p>
         </div>
       </Wrap>
     </footer>
