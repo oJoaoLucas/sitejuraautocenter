@@ -68,8 +68,8 @@ export function CookieBanner() {
       {visivel && <div ref={faixa} role="region" aria-label="Aviso de cookies" className="js-only fixed inset-x-0 bottom-0 z-60 max-h-[70dvh] overflow-y-auto border-t border-line bg-ink-deep/95 px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-sm sm:px-8 sm:py-4">
         <div className="mx-auto flex w-full max-w-[1280px] items-center gap-3 sm:gap-6">
           <p className="min-w-0 flex-1 text-[0.6875rem] leading-snug text-muted sm:max-w-2xl sm:text-sm sm:leading-relaxed">
-            <span className="sm:hidden">Medimos os cliques dos anúncios (Google Ads) e só mostramos o mapa se você aceitar. </span>
-            <span className="hidden sm:inline">Medimos os cliques de contato dos anúncios com o Google Ads e só mostramos o mapa se você aceitar. Recusar desativa a medição e o mapa. </span><Link href="/privacidade" className="text-cream underline underline-offset-4"><span className="sm:hidden">Política</span><span className="hidden sm:inline">Política de Privacidade</span></Link>.
+            <span className="sm:hidden">Medimos visitas e cliques (Google Analytics e Ads); o mapa só com seu aceite. </span>
+            <span className="hidden sm:inline">Medimos as visitas e os cliques de contato com o Google Analytics e o Google Ads, e só mostramos o mapa se você aceitar. Recusar desativa a medição e o mapa. </span><Link href="/privacidade" className="text-cream underline underline-offset-4"><span className="sm:hidden">Política</span><span className="hidden sm:inline">Política de Privacidade</span></Link>.
           </p>
           <div className="ml-auto flex shrink-0 gap-1.5 sm:gap-2">
             <button ref={primeiroBotao} type="button" onClick={() => salvar(true)} className={botao}>Aceitar</button>
