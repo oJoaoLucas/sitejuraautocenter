@@ -35,7 +35,7 @@ export function WhatsFloat() {
 
   useEffect(() => {
     if (!comCapa) return;
-    const capa = document.querySelector('[data-local="hero"]');
+    const capa = document.querySelector('[data-local="hero"], [data-local="capa"]');
     if (!capa) return;
     const io = new IntersectionObserver(([e]) => setLeituraCapa({ caminho: pathname, sobre: e.isIntersecting }));
     io.observe(capa);
