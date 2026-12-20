@@ -3,11 +3,13 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { paginasServico } from "@/lib/servicos-paginas";
-import { cta } from "@/lib/site";
-import { WhatsAppIcon } from "./icons";
+import { celularLink, cta } from "@/lib/site";
+import { PhoneIcon, WhatsAppIcon } from "./icons";
 
 /**
- * Botão flutuante em todas as telas: o objetivo único do site (brand book p.11).
+ * Convite fixo em todas as telas: o objetivo único do site (brand book p.11).
+ * No celular é uma barra embaixo (WhatsApp largo + Ligar), que não cobre o texto
+ * porque o rodapé a esconde; de tablet pra cima é o botão redondo no canto.
  * Com texto, porque "pedir preço do pneu" explica a ação melhor que só o ícone.
  * Nas páginas de pneu (e na home, onde o anúncio pode cair) fala de pneu; nas
  * demais, continua genérico.
@@ -64,20 +66,53 @@ export function WhatsFloat() {
     return () => io.disconnect();
   }, [pathname]);
 
+  const href = paginaServico ? paginaServico.whatsHref : deIPneu ? cta.whatsPneus : cta.whatsPrincipal;
+  const rotulo = deIPneu ? "Pedir preço do pneu" : "Chamar no WhatsApp";
+  const some = escondido ? "pointer-events-none translate-y-4 opacity-0" : "";
+
   return (
-    <a
-      href={paginaServico ? paginaServico.whatsHref : deIPneu ? cta.whatsPneus : cta.whatsPrincipal}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-local="flutuante"
-      tabIndex={escondido ? -1 : undefined}
-      aria-hidden={escondido ? true : undefined}
-      className={`js-only whats-float group fixed right-4 bottom-[calc(1rem+var(--cookie-h,0px))] z-70 flex h-12 items-center gap-2 rounded-full bg-whats pr-4 pl-3 font-ui text-[0.75rem] font-extrabold tracking-[0.04em] text-whats-ink uppercase shadow-[0_10px_30px_rgb(0_0_0/0.45)] transition-[transform,opacity] duration-200 ease-jura hover:scale-105 sm:right-6 sm:bottom-[calc(1.5rem+var(--cookie-h,0px))] sm:h-[54px] sm:gap-2.5 sm:pr-5 sm:pl-4 sm:text-[0.8125rem] ${
-        escondido ? "pointer-events-none translate-y-4 opacity-0" : ""
-      }`}
-    >
-      <WhatsAppIcon className="size-[26px] shrink-0" />
-      {deIPneu ? "Pedir preço do pneu" : "Chamar no WhatsApp"}
-    </a>
+    <>
+      {/* Celular: barra fixa embaixo. Fica acima do aviso de cookies (--cookie-h). */}
+      <div
+        data-local="barra"
+        aria-hidden={escondido ? true : undefined}
+        className={`js-only whats-float fixed inset-x-0 bottom-(--cookie-h,0px) z-70 flex gap-2 border-t border-line bg-ink/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgb(0_0_0/0.35)] backdrop-blur-md transition-[transform,opacity] duration-200 ease-jura md:hidden ${some}`}
+      >
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-local="flutuante"
+          tabIndex={escondido ? -1 : undefined}
+          className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-sm bg-whats px-3 font-ui text-[0.8125rem] font-extrabold tracking-[0.04em] text-whats-ink uppercase active:scale-[0.985]"
+        >
+          <WhatsAppIcon className="size-6 shrink-0" />
+          <span className="truncate">{rotulo}</span>
+        </a>
+        <a
+          href={celularLink}
+          data-local="barra-ligar"
+          aria-label="Ligar para o Jura"
+          tabIndex={escondido ? -1 : undefined}
+          className="grid size-12 shrink-0 place-items-center rounded-sm border-2 border-cream/50 text-cream transition-colors active:bg-cream/10"
+        >
+          <PhoneIcon className="size-5" />
+        </a>
+      </div>
+
+      {/* Tablet e computador: botão redondo no canto. */}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-local="flutuante"
+        tabIndex={escondido ? -1 : undefined}
+        aria-hidden={escondido ? true : undefined}
+        className={`js-only whats-float group fixed right-6 bottom-[calc(1.5rem+var(--cookie-h,0px))] z-70 hidden h-[54px] items-center gap-2.5 rounded-full bg-whats pr-5 pl-4 font-ui text-[0.8125rem] font-extrabold tracking-[0.04em] text-whats-ink uppercase shadow-[0_10px_30px_rgb(0_0_0/0.45)] transition-[transform,opacity] duration-200 ease-jura hover:scale-105 md:flex ${some}`}
+      >
+        <WhatsAppIcon className="size-[26px] shrink-0" />
+        {rotulo}
+      </a>
+    </>
   );
 }

@@ -9,11 +9,13 @@ import { SpeedBars, Wrap } from "./ui";
 const LINK = "inline-flex min-h-11 items-center transition-colors hover:text-jura-text md:min-h-0";
 const LISTA = "grid gap-0 text-sm text-muted md:gap-2.5";
 
+const TITULO = "mb-4 font-ui text-[0.78rem] font-bold uppercase tracking-[0.14em] text-soft";
+
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-[#0e0e0e] pt-14 pb-8">
+    <footer className="border-t border-line bg-[#0e0e0e] pt-12 pb-6 lg:pt-14">
       <Wrap>
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             {/* Logo "fachada" do Brand Book v2: igual à fachada da loja, sempre sobre o vermelho do logo. */}
             <div className="mb-4 inline-block rounded-sm bg-[#d01911] px-4 py-3">
@@ -26,9 +28,7 @@ export function Footer() {
                 className="h-12 w-auto"
               />
             </div>
-            <p className="font-display text-2xl tracking-[0.02em] text-jura-title">
-              {site.assinatura}
-            </p>
+            <p className="font-ui text-[1.35rem] font-black italic text-cream">{site.assinatura}</p>
             <p className="mt-2 max-w-xs text-sm text-soft">
               Especialistas em suspensão, freios e pneus em Araras desde 2019.
             </p>
@@ -55,13 +55,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="mb-4 font-ui text-[0.78rem] font-bold uppercase tracking-[0.14em] text-soft">
-              Contato
-            </h2>
+            <h2 className={TITULO}>Contato</h2>
             <ul className={LISTA}>
               <li>
-                <a href={cta.whatsPrincipal} target="_blank" rel="noopener noreferrer"
-                   className={LINK}>
+                <a href={cta.whatsPrincipal} target="_blank" rel="noopener noreferrer" className={LINK}>
                   WhatsApp {site.whatsappExibicao}
                 </a>
               </li>
@@ -71,27 +68,27 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer"
-                   className={LINK}>
+                <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
                   @{site.instagram}
                 </a>
               </li>
               <li className="pt-2 md:pt-1">
-                <address className="not-italic leading-relaxed">
-                  {site.endereco.rua}
-                  <br />
-                  {site.endereco.bairro}
-                  <br />
-                  {site.endereco.cidade}/{site.endereco.uf} - {site.endereco.cep}
-                </address>
+                <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="block leading-relaxed transition-colors hover:text-jura-text">
+                  <address className="not-italic">
+                    {site.endereco.rua}
+                    <br />
+                    {site.endereco.bairro}, {site.endereco.cidade}/{site.endereco.uf}
+                    <br />
+                    CEP {site.endereco.cep}
+                  </address>
+                  <span className="mt-1 inline-block text-xs text-jura-text underline underline-offset-4">Traçar rota</span>
+                </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h2 className="mb-4 font-ui text-[0.78rem] font-bold uppercase tracking-[0.14em] text-soft">
-              Horário
-            </h2>
+            <h2 className={TITULO}>Horário</h2>
             <ul className="grid gap-2.5 text-sm text-muted">
               {site.horario.map((h) => (
                 <li key={h.dia} className="flex max-w-64 justify-between gap-4">
@@ -103,38 +100,36 @@ export function Footer() {
             <p className="mt-4 max-w-56 text-xs leading-relaxed text-soft">
               Atendimento por ordem de chegada. Não trabalhamos com hora marcada.
             </p>
+          </div>
 
-            <h2 className="mt-7 mb-4 font-ui text-[0.78rem] font-bold uppercase tracking-[0.14em] text-soft">
-              Navegar
-            </h2>
-            <ul className={LISTA}>
+          <div>
+            <h2 className={TITULO}>Navegar</h2>
+            <ul className={`${LISTA} max-sm:grid-cols-2 max-sm:gap-x-4`}>
               <li><Link href="/pneus" className={LINK}>Pneus</Link></li>
               <li><Link href="/freios" className={LINK}>Freios</Link></li>
               <li><Link href="/suspensao" className={LINK}>Suspensão</Link></li>
               <li><Link href="/alinhamento-e-balanceamento" className={LINK}>Alinhamento e balanceamento</Link></li>
               <li><Link href="/troca-de-oleo" className={LINK}>Troca de óleo</Link></li>
               <li><Link href="/revisao" className={LINK}>Revisão</Link></li>
-              <li><Link href="/#servicos" className={LINK}>Serviços</Link></li>
               <li><Link href="/historia" className={LINK}>Nossa história</Link></li>
               <li><Link href="/#duvidas" className={LINK}>Dúvidas frequentes</Link></li>
             </ul>
           </div>
         </div>
 
-        <SpeedBars className="mt-12" />
+        <SpeedBars className="mt-10" />
 
-        <div className="mt-5 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[0.8125rem] text-soft">
+        <div className="mt-5 flex flex-col gap-1 border-t border-line pt-5 text-[0.8125rem] text-soft sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
           <p>
-            {site.nome} - {site.endereco.cidade}/{site.endereco.uf}
+            &copy; {new Date().getFullYear()} {site.nome}, {site.endereco.cidade}/{site.endereco.uf}
           </p>
-          <p>
-            &copy; {new Date().getFullYear()} {site.nome}. Todos os direitos reservados. -{" "}
+          <p className="flex flex-wrap items-center gap-x-3">
             <Link href="/privacidade" className="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-jura-text md:min-h-0">
               Política de Privacidade
             </Link>
-            {" · "}<PreferenciasCookies className="hover:text-cream" />
+            <PreferenciasCookies className="hover:text-cream md:min-h-0" />
           </p>
-          <p className="basis-full text-xs">
+          <p className="text-xs">
             Site feito pela{" "}
             <a href="https://j2ldigital.com.br/?utm_source=juraautocenter&utm_medium=rodape" target="_blank" rel="noopener" className="underline underline-offset-2 transition-colors hover:text-jura-text">
               J2L Digital
