@@ -38,7 +38,7 @@ export default function Historia() {
           claro por cima. A foto é a loja antiga, de onde a história vem.
           ============================================================ */}
       <section className="relative overflow-hidden bg-[#f3f3f2] text-ink lg:flex lg:min-h-[88svh] lg:items-center lg:bg-ink lg:pt-[120px] lg:pb-14 lg:text-cream">
-        <div className="relative h-[250px] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[36%] lg:h-auto">
+        <div className="relative h-[210px] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[36%] lg:h-auto">
           <Foto
             src="/img/loja-antiga-2019.webp"
             alt="A primeira sede do Jura Auto Center, na Avenida Loreto, 829, em Araras"

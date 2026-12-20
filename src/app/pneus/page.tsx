@@ -58,7 +58,7 @@ export default function Pneus() {
           grande à direita e o balcão num cartão claro.
           ============================================================ */}
       <section id="orcamento" className="relative scroll-mt-20 overflow-hidden bg-[#f3f3f2] text-ink lg:flex lg:min-h-[100svh] lg:items-center lg:bg-ink lg:pt-[150px] lg:pb-14 lg:text-cream">
-        <div className="relative h-[232px] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[38%] lg:h-auto">
+        <div className="relative h-[196px] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[38%] lg:h-auto">
           <Foto
             src="/img/pneus-prateleira.webp"
             alt="Prateleira de pneus novos no estoque do Jura Auto Center"

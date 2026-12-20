@@ -1,6 +1,7 @@
 import { PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 import { AbertoAgora } from "./aberto-agora";
 import { HomeVideo } from "./home-video";
+import { HomeVideoFundo } from "./home-video-fundo";
 import { Reveal } from "./reveal";
 import { Btn, Wrap } from "./ui";
 import { cta, site, telefoneFixoLink } from "@/lib/site";
@@ -12,8 +13,10 @@ import { cta, site, telefoneFixoLink } from "@/lib/site";
  */
 export function HomeComoChegar() {
   return (
-    <section id="onde-estamos" className="scroll-mt-20 border-t border-line bg-ink-deep py-14 lg:py-20">
-      <Wrap>
+    <section id="onde-estamos" className="relative scroll-mt-20 border-t border-line bg-ink-deep py-14 lg:py-20">
+      {/* Celular: o vídeo vira fundo e o texto rola por cima. Computador: o vídeo fica ao lado. */}
+      <HomeVideoFundo src="/video/fachada-portao.mp4" poster="/video/fachada-portao.webp" />
+      <Wrap className="relative">
         <div className="grid gap-9 lg:grid-cols-[1fr_0.8fr] lg:items-center lg:gap-16">
           <Reveal>
             <span className="mb-3.5 block font-ui text-[0.7rem] font-bold tracking-[0.22em] text-jura-text uppercase">Como chegar</span>
@@ -59,7 +62,7 @@ export function HomeComoChegar() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.08} className="mx-auto w-full max-w-[420px] lg:max-w-none">
+          <Reveal delay={0.08} className="mx-auto hidden w-full max-w-[420px] lg:block lg:max-w-none">
             <HomeVideo
               src="/video/fachada-portao.mp4"
               poster="/video/fachada-portao.webp"

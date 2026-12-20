@@ -40,6 +40,12 @@
 
 /* Altura da tarja da promoção acima do menu. Sem promoção é zero e nada sai do lugar. */
 :root { --faixa: 0px; }
+
+/* Celular mais compacto (dono, 20/12/2026: "tá tudo muito grande"). O Tailwind mede quase tudo em rem,
+   então baixar a fonte da raiz encolhe texto, espaçamento e botões juntos, como um zoom menor. */
+@media (max-width: 639px) {
+  html { font-size: 14.5px; }
+}
 html[data-promo] { --faixa: 2.75rem; }
 
 @layer base {
