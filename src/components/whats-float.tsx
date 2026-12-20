@@ -24,21 +24,26 @@ export function WhatsFloat() {
   // antigo deixa de valer sozinho, sem precisar zerar o estado no efeito.
   // Em /pneus o formulário já está na primeira tela: começa escondido pra o
   // botão não piscar por um instante antes do observador confirmar.
-  const [leitura, setLeitura] = useState({ caminho: pathname, sobre: pathname === "/pneus" });
+  const [leitura, setLeitura] = useState({ caminho: pathname, sobre: false });
   const sobreFormulario = leitura.caminho === pathname && leitura.sobre;
   const [leituraRodape, setLeituraRodape] = useState({ caminho: pathname, sobre: false });
   // A capa da home e das páginas de serviço já tem WhatsApp e Ligar: o botão
   // começa escondido e só aparece quando eles saem da tela (não duplica nem
   // cobre a capa). /pneus já se esconde pelo formulário.
-  const comCapa = pathname === "/" || paginaServico !== undefined;
+  // 20/12/2026: home e /pneus têm o balcão do pneu na capa; /historia tem o cartão com WhatsApp.
+  const comCapa = pathname === "/" || pathname === "/pneus" || pathname === "/historia" || paginaServico !== undefined;
   const [leituraCapa, setLeituraCapa] = useState({ caminho: pathname, sobre: comCapa });
   const sobreCapa = comCapa && (leituraCapa.caminho === pathname ? leituraCapa.sobre : true);
   const escondido = sobreFormulario || sobreCapa || (leituraRodape.caminho === pathname && leituraRodape.sobre);
 
   useEffect(() => {
     if (!comCapa) return;
-    const capa = document.querySelector('[data-local="hero"], [data-local="capa"]');
-    if (!capa) return;
+    const capa = document.querySelector('#orcamento [data-evento="orcamento_pneus"], [data-local="hero"], [data-local="historia-capa"]');
+    // Sem capa encontrada a barra não pode ficar escondida pra sempre.
+    if (!capa) {
+      const q = requestAnimationFrame(() => setLeituraCapa({ caminho: pathname, sobre: false }));
+      return () => cancelAnimationFrame(q);
+    }
     const io = new IntersectionObserver(([e]) => setLeituraCapa({ caminho: pathname, sobre: e.isIntersecting }));
     io.observe(capa);
     return () => io.disconnect();

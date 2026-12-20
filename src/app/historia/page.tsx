@@ -93,6 +93,7 @@ export default function Historia() {
             </p>
           </Reveal>
 
+          <h2 className="sr-only">Linha do tempo do Jura</h2>
           <Timeline />
         </Wrap>
       </section>
