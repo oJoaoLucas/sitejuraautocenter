@@ -13,7 +13,7 @@ import { cta, site, telefoneFixoLink } from "@/lib/site";
  */
 export function HomeComoChegar() {
   return (
-    <section id="onde-estamos" className="relative scroll-mt-20 border-t border-line bg-ink-deep py-14 lg:py-20">
+    <section id="onde-estamos" className="relative overflow-clip scroll-mt-20 border-t border-line bg-ink-deep py-14 lg:py-20">
       {/* Celular: o vídeo vira fundo e o texto rola por cima. Computador: o vídeo fica ao lado. */}
       <HomeVideoFundo src="/video/fachada-portao.mp4" poster="/video/fachada-portao.webp" />
       <Wrap className="relative">

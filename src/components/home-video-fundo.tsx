@@ -30,7 +30,7 @@ export function HomeVideoFundo({ src, poster }: { src: string; poster: string })
 
   return (
     <div className="pointer-events-none absolute inset-0 lg:hidden">
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
+      <div className="sticky top-0 h-[100svh] max-h-full overflow-hidden">
         <video aria-hidden="true" ref={ref} src={src} poster={poster} muted loop playsInline preload="none" className="size-full object-cover" />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_16_16/0.72)_0%,rgb(16_16_16/0.86)_55%,rgb(16_16_16/0.95)_100%)]" />
         {montado && reduce === false && (
