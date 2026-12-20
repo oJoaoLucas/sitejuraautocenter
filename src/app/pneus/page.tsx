@@ -3,9 +3,11 @@ import { Faq } from "@/components/faq";
 import { FaqSchema, ServicoSchema } from "@/components/faq-schema";
 import { Foto } from "@/components/foto";
 import { PhoneIcon, PinIcon, Stars } from "@/components/icons";
-import { ResumoBlack, SeloBlack } from "@/components/black-november";
+import { SeloBlack } from "@/components/black-november";
 import { SoNaPromo } from "@/components/promo";
-import { QuoteForm } from "@/components/quote-form";
+import { AbertoAgora } from "@/components/aberto-agora";
+import { BalcaoPneu } from "@/components/balcao-pneu";
+import { PneusTipos } from "@/components/pneus-tipos";
 import { Reveal } from "@/components/reveal";
 import { Btn, BtnWhats, SpeedBars, Wrap } from "@/components/ui";
 import {
@@ -50,78 +52,51 @@ export default function Pneus() {
       <ServicoSchema nome={titulo} descricao={descricao} rota="/pneus" />
 
       {/* ============================================================
-          1. PRIMEIRA TELA
-          Quem clicou no anúncio de pneu já vê o formulário aqui, sem
-          rolar. No celular: título, uma frase e o formulário.
+          1. PRIMEIRA TELA (mesmo padrão da capa da home)
+          Celular: fundo claro, foto da prateleira em faixa e o balcão
+          (aro, medida, quantidade, WhatsApp). Computador: escuro, foto
+          grande à direita e o balcão num cartão claro.
           ============================================================ */}
-      <section id="orcamento" className="relative overflow-hidden pt-[92px] pb-12 sm:pt-[110px] lg:pb-20">
-        <div className="absolute inset-0">
+      <section id="orcamento" className="relative scroll-mt-20 overflow-hidden bg-[#f3f3f2] text-ink lg:flex lg:min-h-[100svh] lg:items-center lg:bg-ink lg:pt-[150px] lg:pb-14 lg:text-cream">
+        <div className="relative h-[232px] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[38%] lg:h-auto">
           <Foto
             src="/img/pneus-prateleira.webp"
-            alt=""
+            alt="Prateleira de pneus novos no estoque do Jura Auto Center"
             fill
             priority
-            sizes="100vw"
-            className="object-cover object-[50%_40%]"
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            className="object-cover object-[60%_45%]"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgb(20_20_20/0.78)_0%,rgb(20_20_20/0.58)_45%,rgb(20_20_20/0.96)_100%),linear-gradient(92deg,rgb(20_20_20/0.88)_0%,rgb(20_20_20/0.3)_75%)]"
-          />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(20_20_20/0.7)_0%,rgb(20_20_20/0.1)_45%)] lg:bg-[linear-gradient(90deg,var(--color-ink)_0%,rgb(20_20_20/0)_32%),linear-gradient(180deg,rgb(20_20_20/0.92)_0%,rgb(20_20_20/0.6)_14%,rgb(20_20_20/0)_32%)]" />
+          <AbertoAgora className="absolute bottom-[-16px] left-5 z-10 bg-white text-[#1d6b37] shadow-[0_4px_14px_rgb(0_0_0/0.15)] lg:top-[150px] lg:right-8 lg:bottom-auto lg:left-auto lg:bg-ink/80 lg:text-cream lg:backdrop-blur-sm" />
         </div>
 
-        <Wrap className="relative">
-          <div className="grid items-start gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div className="lg:pt-6">
-              <h1 className="text-[clamp(2.25rem,7vw,4.25rem)] [text-shadow:0_2px_24px_rgb(0_0_0/0.6)]">
-                <span className="block">Pneus nacionais,</span>
-                <span className="block text-jura-title">importados e remold</span>
-                <span className="block">em Araras</span>
-              </h1>
+        <Wrap className="relative pt-9 pb-10 lg:pt-0 lg:pb-0">
+          <span aria-hidden="true" className="absolute top-0 right-0 h-2.5 w-[46%] origin-top-right -skew-x-[24deg] bg-jura lg:hidden" />
+          <SoNaPromo>
+            <SeloBlack />
+          </SoNaPromo>
+          <h1 className="text-[clamp(2.3rem,9.4vw,2.9rem)] leading-[0.95] text-ink lg:max-w-[640px] lg:text-[clamp(3.4rem,5vw,4.9rem)] lg:text-cream lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.6)]">
+            <span className="block">Pneu nacional, importado e remold</span>
+            <span className="mt-2 inline-block bg-jura px-3 pt-1 text-white">em Araras.</span>
+          </h1>
 
-              <p className="mt-4 max-w-md text-[1.025rem] leading-relaxed text-[#e4e4e4] lg:mt-5 lg:text-[1.075rem]">
-                Informe a medida e prepare seu pedido de orçamento pelo WhatsApp.
-              </p>
-
-              {/* Só no desktop: no celular o formulário já traz isso colado no botão. */}
-              <ul className="mt-8 hidden gap-3 lg:grid">
-                {[
-                  "Pagamento em até 10x no cartão",
-                  "Orçamento fechado antes da montagem",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-[0.95rem] text-muted">
-                    <i className="block h-2 w-5 shrink-0 skew-jura rounded-[2px] bg-jura" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <div className="rounded-md border border-line bg-surface/95 p-5 shadow-[0_24px_60px_rgb(0_0_0/0.45)] backdrop-blur-sm sm:p-7">
-                <SoNaPromo
-                  fallback={
-                    <h2 className="text-[1.75rem] leading-none sm:text-[2rem]">
-                      Peça o preço <span className="text-jura-title">pelo WhatsApp</span>
-                    </h2>
-                  }
-                >
-                  <SeloBlack />
-                  <h2 className="text-[1.75rem] leading-none sm:text-[2rem]">
-                    Peça o <span className="text-jura-title">preço de Black</span> pelo WhatsApp
-                  </h2>
-                  <ResumoBlack className="mt-3" />
-                </SoNaPromo>
-                <QuoteForm
-                  local="pneus"
-                  botao="Continuar no WhatsApp"
-                  className="mt-5 max-w-none"
-                />
-              </div>
-              <Btn href={celularLink} variant="red" className="mt-3.5 w-full" evento="ligar_agora_click" local="pneus-form">
-                <PhoneIcon className="size-5 shrink-0" />
-                Ligar agora
-              </Btn>
+          <div className="mt-4 lg:mt-8 lg:w-[560px] lg:rounded-[18px] lg:bg-[#f4f4f3] lg:p-6 lg:text-ink lg:shadow-[0_20px_50px_rgb(0_0_0/0.45)]">
+            <p className="mb-4 flex flex-wrap items-center gap-2.5 text-[0.9rem] text-[#555]">
+              Qual o aro? A medida tá na lateral do pneu:
+              <span className="rounded-[4px] bg-ink px-2 pt-1 pb-0.5 font-display text-[1.4rem] leading-none tracking-[0.06em] text-white">
+                175/65 R<span className="text-jura-text">14</span>
+              </span>
+            </p>
+            <BalcaoPneu local="pneus" />
+            <div className="mt-5 flex items-center justify-between gap-4 text-[0.85rem] text-[#666]">
+              <span className="whitespace-nowrap">
+                <Stars className="size-3" />{" "}
+                <b className="font-ui text-ink">{site.prova.nota}</b> no Google
+              </span>
+              <span className="font-ui text-[1.05rem] font-black whitespace-nowrap italic text-ink lg:text-[1.15rem]">
+                Vem pro <span className="text-jura">Jura!</span>
+              </span>
             </div>
           </div>
         </Wrap>
@@ -172,6 +147,8 @@ export default function Pneus() {
           </div>
         </Wrap>
       </section>
+
+      <PneusTipos />
 
       {/* ============================================================
           3. AVALIAÇÕES
