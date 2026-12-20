@@ -54,12 +54,12 @@ export function FaixaPromo() {
   if (!c) return null;
   const conteudo = (
     <>
-      <span className="inline-flex items-center gap-1.5 font-display text-[1.2rem] leading-none tracking-[0.03em] uppercase">
+      <span className="inline-flex items-center gap-1.5 font-display text-[1.05rem] leading-none tracking-[0.03em] whitespace-nowrap uppercase sm:text-[1.2rem]">
         {c.natal && <FlocoIcon className="size-4" />}
         {c.titulo}
       </span>
       <span className="hidden sm:inline">{c.texto}</span>
-      <span className="sm:hidden">{c.textoCurto}</span>
+      <span className="whitespace-nowrap max-[359px]:hidden sm:hidden">{c.textoCurto}</span>
       {c.botao && (
         <span className="inline-flex items-center gap-1 font-ui font-extrabold tracking-[0.04em] whitespace-nowrap uppercase underline underline-offset-4">
           {c.botao}

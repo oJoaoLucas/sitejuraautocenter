@@ -6,25 +6,20 @@ import { Faq } from "@/components/faq";
 import { FaqSchema } from "@/components/faq-schema";
 import { Foto } from "@/components/foto";
 import { OndeEstamosCarrossel } from "@/components/carrossel";
-import { ArrowIcon, InstagramIcon, PhoneIcon, PinIcon, StarIcon, Stars, WhatsAppIcon } from "@/components/icons";
-import { ListaBlack, SeloBlack } from "@/components/black-november";
-import { SoNaPromo, SoNaViagem } from "@/components/promo";
-import { ChecklistViagem, SeloViagem, whatsRevisaoFimDeAno } from "@/components/natal";
-import { QuoteForm } from "@/components/quote-form";
+import { InstagramIcon, PhoneIcon, PinIcon, StarIcon, Stars, WhatsAppIcon } from "@/components/icons";
+import { SoNaViagem } from "@/components/promo";
+import { ChecklistViagem } from "@/components/natal";
+import { AbertoAgora } from "@/components/aberto-agora";
+import { BalcaoPneu } from "@/components/balcao-pneu";
 import { Reveal } from "@/components/reveal";
 import { Servicos } from "@/components/servicos";
 import { Btn, BtnWhats, Eyebrow, SpeedBars, Wrap } from "@/components/ui";
-import { campanhaDoDia, ehViagem } from "@/lib/epoca";
-import { avaliacoesGoogle, celularLink, cta, faq, site, telefoneFixoLink } from "@/lib/site";
+import { avaliacoesGoogle, cta, faq, site, telefoneFixoLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   description:
     "Pneus, alinhamento, balanceamento, freios, suspensão, troca de óleo e revisão em Araras/SP. Desde 2019, mais de 10 mil carros e nota 4,9 no Google.",
 };
-
-/* Só a foto da campanha que vale no dia do build ganha prioridade: as duas com `priority`
-   viravam dois preloads e a capa demorava mais (20/12/2026, LCP 3,5 s no celular). */
-const viagemNoBuild = ehViagem(campanhaDoDia()?.id ?? null);
 
 export default function Home() {
   return (
@@ -32,110 +27,48 @@ export default function Home() {
       <FaqSchema itens={faq} />
 
       {/* ============================================================
-          1. HERO
-          Foto real do galpão com overlay. Conteúdo à esquerda, não
-          centralizado: o olho brasileiro lê da esquerda e a foto
-          respira à direita.
+          1. CAPA: BALCÃO DO PNEU (20/12/2026, dono escolheu a versão B)
+          Celular (B2): faixa com a foto da prateleira, fundo claro e os
+          aros em botões. Computador (B3): foto grande à direita, título
+          à esquerda e o balcão num cartão claro por cima.
           ============================================================ */}
-      <section className="relative flex min-h-[90dvh] items-end overflow-hidden pt-[76px]">
-        <div className="absolute inset-0">
-          <SoNaViagem
-            fallback={
-              <Foto
-                src="/img/fachada-hero.webp"
-                alt="Fachada do Jura Auto Center aberta na Avenida Loreto, 889, em Araras"
-                fill
-                priority={!viagemNoBuild}
-                sizes="100vw"
-                className="object-cover object-[58%_42%]"
-              />
-            }
-          >
-            {/* Dezembro: a fachada à noite, com o letreiro aceso (clima de fim de ano, foto real). */}
-            <Foto
-              src="/img/fachada-noite.webp"
-              alt="Fachada do Jura Auto Center à noite, com o letreiro aceso, na Avenida Loreto, 889, em Araras"
-              fill
-              priority={viagemNoBuild}
-              sizes="100vw"
-              className="object-cover object-[60%_45%]"
-            />
-          </SoNaViagem>
-          {/* No computador a camada clareia à direita pra fachada aparecer; o texto
-              fica sobre a parte escura da esquerda. */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(178deg,rgb(20_20_20/0.82)_0%,rgb(20_20_20/0.5)_34%,rgb(20_20_20/0.97)_92%),linear-gradient(92deg,rgb(20_20_20/0.92)_0%,rgb(20_20_20/0.28)_62%)] lg:bg-[linear-gradient(180deg,rgb(20_20_20/0.55)_0%,rgb(20_20_20/0.12)_38%,rgb(20_20_20/0.9)_94%),linear-gradient(90deg,rgb(20_20_20/0.94)_0%,rgb(20_20_20/0.7)_38%,rgb(20_20_20/0.05)_72%)]"
+      <section id="orcamento" className="relative scroll-mt-20 overflow-hidden bg-[#f3f3f2] text-ink lg:flex lg:min-h-[100svh] lg:items-center lg:bg-ink lg:pt-[150px] lg:pb-14 lg:text-cream">
+        <div className="relative h-[232px] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[38%] lg:h-auto">
+          <Foto
+            src="/img/pneus-prateleira.webp"
+            alt="Prateleira de pneus novos no estoque do Jura Auto Center"
+            fill
+            priority
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            className="object-cover object-[60%_45%]"
           />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(20_20_20/0.7)_0%,rgb(20_20_20/0.1)_45%)] lg:bg-[linear-gradient(90deg,var(--color-ink)_0%,rgb(20_20_20/0)_32%),linear-gradient(180deg,rgb(20_20_20/0.92)_0%,rgb(20_20_20/0.6)_14%,rgb(20_20_20/0)_32%)]" />
+          <AbertoAgora className="absolute bottom-[-16px] left-5 z-10 bg-white text-[#1d6b37] shadow-[0_4px_14px_rgb(0_0_0/0.15)] lg:top-[150px] lg:right-8 lg:bottom-auto lg:left-auto lg:bg-ink/80 lg:text-cream lg:backdrop-blur-sm" />
         </div>
 
-        <Wrap className="relative pb-14 sm:pb-20 lg:pb-24">
-          <div className="max-w-3xl">
-            {/* Único elemento pequeno do hero: a prova social que o brand book pede acima da dobra */}
-            <Reveal className="mb-6 inline-flex items-center gap-2.5 rounded-sm border border-line bg-surface/80 px-3.5 py-2 text-[0.8125rem] text-muted backdrop-blur-sm">
-              <Stars className="size-[15px]" />
-              <span>
-                <b className="font-ui font-extrabold text-cream">{site.prova.nota}</b> no Google,
-                mais de {site.prova.avaliacoes} avaliações
+        <Wrap className="relative pt-9 pb-10 lg:pt-0 lg:pb-0">
+          <span aria-hidden="true" className="absolute top-0 right-0 h-2.5 w-[46%] origin-top-right -skew-x-[24deg] bg-jura lg:hidden" />
+          <h1 className="text-[clamp(2.9rem,12vw,3.4rem)] leading-[0.92] text-ink lg:text-cream lg:max-w-[620px] lg:text-[clamp(3.8rem,5.6vw,5.4rem)] lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.6)]">
+            <span className="lg:hidden">Qual o aro do seu carro?</span>
+            <span className="hidden lg:block">Pneu novo pro seu carro</span>
+            <span className="mt-2 hidden bg-jura px-3 pt-1 text-white lg:inline-block">é no Jura.</span>
+          </h1>
+
+          <div className="mt-3 lg:mt-8 lg:w-[560px] lg:rounded-[18px] lg:bg-[#f4f4f3] lg:p-6 lg:text-ink lg:shadow-[0_20px_50px_rgb(0_0_0/0.45)]">
+            <p className="mb-4 flex flex-wrap items-center gap-2.5 text-[0.9rem] text-[#555]">
+              Tá na lateral do pneu:
+              <span className="rounded-[4px] bg-ink px-2 pt-1 pb-0.5 font-display text-[1.4rem] leading-none tracking-[0.06em] text-white">
+                175/65 R<span className="text-jura-text">14</span>
               </span>
-            </Reveal>
-
-            <SoNaViagem>
-              <SeloViagem />
-            </SoNaViagem>
-            <Reveal>
-              <h1 className="mb-4 text-[clamp(2.75rem,7.5vw,4.5rem)] [text-shadow:0_2px_24px_rgb(0_0_0/0.6)]">
-                <span className="block">Pneu, freio e suspensão</span>
-                <span className="block text-jura-title">é no Jura.</span>
-              </h1>
-            </Reveal>
-
-            <Reveal>
-              <p className="mb-8 max-w-lg text-[1.075rem] leading-relaxed text-[#e4e4e4]">
-                <SoNaViagem
-                  fallback={
-                    <>
-                      Em Araras desde 2019, cuidando de quem depende do carro todo dia.
-                      Peça seu orçamento pelo WhatsApp.
-                    </>
-                  }
-                >
-                  Vai pegar estrada no fim de ano? A gente revisa pneu, freio e suspensão antes da viagem.
-                  Peça pelo WhatsApp.
-                </SoNaViagem>
-              </p>
-            </Reveal>
-
-            <Reveal className="flex flex-wrap gap-3.5">
-              <SoNaViagem
-                fallback={
-                  <BtnWhats href={cta.whatsPrincipal} className="max-sm:w-full" local="hero">
-                    Chamar no WhatsApp
-                  </BtnWhats>
-                }
-              >
-                <BtnWhats href={whatsRevisaoFimDeAno} className="max-sm:w-full" local="hero-revisao">
-                  Pedir revisão no WhatsApp
-                </BtnWhats>
-              </SoNaViagem>
-              <Btn href={celularLink} variant="red" className="max-sm:w-full" evento="ligar_agora_click" local="hero">
-                <PhoneIcon className="size-5 shrink-0" />
-                Ligar agora
-              </Btn>
-            </Reveal>
-            <p className="mt-4 text-[0.875rem] text-muted">
-              Pagamento em até <b className="font-ui font-bold text-cream">10x no cartão</b>
             </p>
-
-            {/* Números discretos logo abaixo do CTA: o cliente já lê de cara,
-                sem precisar descer a página. */}
-            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 border-t border-line/60 pt-5 text-[0.8125rem] text-soft">
-              <span>
-                <b className="font-ui font-bold text-cream">{site.prova.anos}</b> anos em Araras
+            <BalcaoPneu local="capa" />
+            <div className="mt-5 flex items-center justify-between gap-4 text-[0.85rem] text-[#666]">
+              <span className="whitespace-nowrap">
+                <Stars className="size-3" />{" "}
+                <b className="font-ui text-ink">{site.prova.nota}</b> no Google
               </span>
-              <span>
-                <b className="font-ui font-bold text-cream">{site.prova.carros}+</b> carros
-                atendidos
+              <span className="font-ui text-[1.05rem] font-black whitespace-nowrap italic text-ink lg:text-[1.15rem]">
+                Vem pro <span className="text-jura">Jura!</span>
               </span>
             </div>
           </div>
@@ -145,106 +78,6 @@ export default function Home() {
       <SoNaViagem>
         <ChecklistViagem />
       </SoNaViagem>
-
-      {/* ============================================================
-          2. ORÇAMENTO DE PNEU
-          Logo abaixo da apresentação: quem vem de anúncio de pneu vê o
-          formulário sem rolar por serviço nenhum. Abre o WhatsApp com a
-          mensagem pronta, o menor atrito entre dúvida e conversa.
-          ============================================================ */}
-      <section
-        id="orcamento"
-        className="relative scroll-mt-20 overflow-hidden border-b border-line py-14 lg:bg-ink-deep lg:py-20"
-      >
-        {/* Fundo só no mobile: a foto do pneu com degradê escuro por
-            trás do formulário, em vez de uma figura separada grande.
-            No desktop ela some daqui e volta como a foto ao lado. */}
-        <div className="absolute inset-0 lg:hidden">
-          <Foto src="/img/pneus-estoque.webp" alt="" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_16_16/0.8)_0%,rgb(16_16_16/0.92)_40%,rgb(16_16_16/0.98)_100%)]" />
-        </div>
-
-        <Wrap className="relative">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <Reveal>
-              <SoNaPromo
-                fallback={
-                  <SoNaViagem
-                    fallback={
-                      <>
-                        <h2 className="text-[clamp(2rem,5vw,2.75rem)]">
-                          Peça seu orçamento de pneus <span className="text-jura-title">pelo WhatsApp</span>
-                        </h2>
-                        <p className="mt-4 leading-relaxed text-muted">
-                          Diz a medida que está escrita no seu pneu e quantos você precisa. A gente responde
-                          com o preço à vista e o parcelado.
-                        </p>
-                      </>
-                    }
-                  >
-                    <h2 className="text-[clamp(2rem,5vw,2.75rem)]">
-                      Pneu novo pra <span className="text-jura-title">viagem de fim de ano</span>
-                    </h2>
-                    <p className="mt-4 leading-relaxed text-muted">
-                      Diz a medida que está escrita no seu pneu e quantos você precisa. A gente responde
-                      pelo WhatsApp com o preço à vista e o parcelado no cartão.
-                    </p>
-                  </SoNaViagem>
-                }
-              >
-                <SeloBlack />
-                <h2 className="text-[clamp(2rem,5vw,2.75rem)]">
-                  Pneu com <span className="text-jura-title">preço de Black</span> o mês inteiro
-                </h2>
-                <p className="mt-4 leading-relaxed text-muted">
-                  Diz a medida que está escrita no seu pneu e quantos você precisa. A gente responde
-                  pelo WhatsApp com o preço de Black, à vista e parcelado.
-                </p>
-                {/* No computador a arte ao lado já traz a lista. */}
-                <ListaBlack className="mt-6 lg:hidden" />
-              </SoNaPromo>
-              <QuoteForm local="home" enxuto />
-              <p className="mt-6 text-[0.875rem] text-soft">
-                Quer ver tudo sobre pneus?{" "}
-                <Link
-                  href="/pneus"
-                  className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 transition-colors hover:text-jura-text"
-                >
-                  Página de pneus
-                </Link>
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.12} className="hidden lg:block">
-              <SoNaPromo
-                fallback={
-                  <figure className="overflow-hidden rounded-md border border-line">
-                    <Foto
-                      src="/img/pneus-estoque.webp"
-                      alt="Pneus novos no estoque do Jura Auto Center"
-                      width={1000}
-                      height={850}
-                      sizes="45vw"
-                      className="aspect-[4/3.4] w-full object-cover"
-                    />
-                  </figure>
-                }
-              >
-                <figure className="mx-auto max-w-[460px] overflow-hidden rounded-md border border-line">
-                  <Foto
-                    src="/img/black-november.webp"
-                    alt="Black November no Jura: preço de Black em pneus nacionais 175/65 R14 e 175/70 R13, importados aro 15 e remoldados aro 13, 14 e 15"
-                    width={1080}
-                    height={1350}
-                    sizes="460px"
-                    className="h-auto w-full"
-                  />
-                </figure>
-              </SoNaPromo>
-            </Reveal>
-          </div>
-        </Wrap>
-      </section>
 
       {/* ============================================================
           3. SERVIÇOS
@@ -274,6 +107,59 @@ export default function Home() {
             <Link href="/alinhamento-e-balanceamento" className="text-cream underline underline-offset-4">alinhamento e balanceamento</Link> ou de{" "}
             <Link href="/suspensao" className="text-cream underline underline-offset-4">suspensão e amortecedores</Link>.
           </p>
+        </Wrap>
+      </section>
+
+      {/* ============================================================
+          6. AVALIAÇÕES DO GOOGLE
+          Depoimentos reais, copiados do perfil do Jura no Google
+          (prints em /avaliacoes). Nunca inventar depoimento.
+          ============================================================ */}
+      <section id="avaliacoes" className="scroll-mt-20 border-y border-line bg-ink-deep py-14 lg:py-20">
+        <Wrap>
+          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-xl">
+              <Eyebrow>Quem já passou por aqui</Eyebrow>
+              <h2 className="text-[clamp(2rem,5vw,2.75rem)]">O que dizem no Google</h2>
+              <p className="mt-4 leading-relaxed text-muted">
+                Mais de trezentas pessoas de Araras e região já avaliaram o Jura. A nota é essa,
+                e ela é pública.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-4 rounded-md border border-line bg-surface px-5 py-4">
+              <span className="font-display text-5xl leading-[0.85] text-offer">
+                {site.prova.nota}
+              </span>
+              <span className="text-[0.8125rem] text-soft">
+                <Stars className="mb-1 size-4" />
+                <br />
+                mais de {site.prova.avaliacoes} avaliações
+              </span>
+            </div>
+          </Reveal>
+
+          <div className="no-scrollbar -mx-5 grid snap-x snap-mandatory grid-flow-col auto-cols-[minmax(292px,1fr)] gap-3.5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+            {avaliacoesGoogle.map((a) => (
+              <figure
+                key={a.nome}
+                className="flex snap-start flex-col gap-3.5 rounded-md border border-line bg-surface p-6"
+              >
+                <Stars className="size-[17px]" />
+                <p className="line-clamp-6 text-[0.9rem] leading-relaxed text-soft">{a.texto}</p>
+                <figcaption className="mt-auto border-t border-line pt-3.5">
+                  <b className="block font-ui text-[0.9rem] font-bold text-cream">{a.nome}</b>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <Reveal delay={0.1} className="mt-8 flex justify-center">
+            <Btn href={site.avaliarUrl} variant="ghost" external>
+              <Stars className="size-4" />
+              Deixar uma avaliação
+            </Btn>
+          </Reveal>
         </Wrap>
       </section>
 
@@ -417,105 +303,6 @@ export default function Home() {
           </Reveal>
 
           <Diferenciais />
-        </Wrap>
-      </section>
-
-      {/* ============================================================
-          6. AVALIAÇÕES DO GOOGLE
-          Depoimentos reais, copiados do perfil do Jura no Google
-          (prints em /avaliacoes). Nunca inventar depoimento.
-          ============================================================ */}
-      <section id="avaliacoes" className="scroll-mt-20 border-y border-line bg-ink-deep py-14 lg:py-20">
-        <Wrap>
-          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-xl">
-              <Eyebrow>Quem já passou por aqui</Eyebrow>
-              <h2 className="text-[clamp(2rem,5vw,2.75rem)]">O que dizem no Google</h2>
-              <p className="mt-4 leading-relaxed text-muted">
-                Mais de trezentas pessoas de Araras e região já avaliaram o Jura. A nota é essa,
-                e ela é pública.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4 rounded-md border border-line bg-surface px-5 py-4">
-              <span className="font-display text-5xl leading-[0.85] text-offer">
-                {site.prova.nota}
-              </span>
-              <span className="text-[0.8125rem] text-soft">
-                <Stars className="mb-1 size-4" />
-                <br />
-                mais de {site.prova.avaliacoes} avaliações
-              </span>
-            </div>
-          </Reveal>
-
-          <div className="no-scrollbar -mx-5 grid snap-x snap-mandatory grid-flow-col auto-cols-[minmax(292px,1fr)] gap-3.5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
-            {avaliacoesGoogle.map((a) => (
-              <figure
-                key={a.nome}
-                className="flex snap-start flex-col gap-3.5 rounded-md border border-line bg-surface p-6"
-              >
-                <Stars className="size-[17px]" />
-                <p className="line-clamp-6 text-[0.9rem] leading-relaxed text-soft">{a.texto}</p>
-                <figcaption className="mt-auto border-t border-line pt-3.5">
-                  <b className="block font-ui text-[0.9rem] font-bold text-cream">{a.nome}</b>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <Reveal delay={0.1} className="mt-8 flex justify-center">
-            <Btn href={site.avaliarUrl} variant="ghost" external>
-              <Stars className="size-4" />
-              Deixar uma avaliação
-            </Btn>
-          </Reveal>
-        </Wrap>
-      </section>
-
-      {/* ============================================================
-          7. PRÉVIA DA HISTÓRIA
-          ============================================================ */}
-      <section className="py-14 lg:py-20">
-        <Wrap>
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-18">
-            <Reveal>
-              <figure className="relative overflow-hidden rounded-md border border-line">
-                <Foto
-                  src="/img/loja-antiga-2019.webp"
-                  alt="A primeira loja do Jura Auto Center em Araras, antes da mudança"
-                  width={1200}
-                  height={750}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="aspect-[16/10] w-full object-cover saturate-[0.85] contrast-[1.05]"
-                />
-                <span className="absolute top-4 left-4 skew-jura rounded-sm bg-jura px-3 py-1.5">
-                  <span className="unskew-jura block font-ui text-[0.72rem] font-extrabold tracking-[0.08em] text-white uppercase">
-                    A loja de 2019
-                  </span>
-                </span>
-              </figure>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <Eyebrow>De onde a gente veio</Eyebrow>
-              <h2 className="mb-4 text-[clamp(2rem,5vw,2.75rem)]">
-                Tudo começou em <span className="text-jura-title">um lugar bem menor</span>
-              </h2>
-              <p className="leading-relaxed text-muted">
-                Em 15 de junho de 2019 o Jura abriu a porta pela primeira vez, num ponto pequeno,
-                com muito menos ferramenta e nenhum cliente na agenda. Cinco anos depois veio o
-                auto center novo, os elevadores e o paredão de pneus que você vê hoje.
-              </p>
-              <p className="mt-4 leading-relaxed text-muted">
-                Quem mudou de endereço foi a loja. O jeito de atender continuou igual.
-              </p>
-              <Btn href="/historia" variant="ghost" className="mt-7">
-                Conheça a história
-                <ArrowIcon className="size-5" />
-              </Btn>
-            </Reveal>
-          </div>
         </Wrap>
       </section>
 
