@@ -30,6 +30,14 @@ export type PaginaServico = {
   duvidasTitulo: readonly [string, string];
   faq: readonly { q: string; a: string }[];
   ctaFinal: readonly [string, string];
+  /** "O que é o serviço": dois ou três períodos curtos, só o que o site já afirma. */
+  oQueE: string;
+  /** Cartão de resumo. Campos vazios não aparecem. A confirmar com o dono: nenhum foi informado ainda. */
+  duracao?: string;
+  recomendacao?: string;
+  veiculos?: string;
+  /** Vídeos curtos (public/video, sem áudio) usados no "como funciona", nunca na primeira tela. */
+  videos?: readonly { src: string; poster: string; alt: string }[];
 };
 
 /** Os passos valem pros dois serviços: são o jeito de atender da oficina. */
@@ -130,6 +138,12 @@ export const freios: PaginaServico = {
     duvidasComuns.estacionar,
   ],
   ctaFinal: ["Freio com problema?", "Vem pro Jura."],
+  oQueE:
+    "O sistema de freios é o que faz o carro parar: pastilhas, discos ou tambores, e o fluido. Com o desgaste, o carro demora mais pra parar. Aqui a gente olha o sistema inteiro e só troca o que o desgaste real pede.",
+  duracao: undefined, // a confirmar com o dono (tempo médio do serviço)
+  recomendacao: undefined, // a confirmar com o dono (de quanto em quanto tempo fazer)
+  veiculos: undefined, // a confirmar com o dono (pra quais carros)
+  videos: [{ src: "/video/freio-disco", poster: "/video/freio-disco.webp", alt: "Disco de freio em detalhe, na oficina do Jura Auto Center" }],
 };
 
 export const suspensao: PaginaServico = {
@@ -201,6 +215,12 @@ export const suspensao: PaginaServico = {
     duvidasComuns.parcelar,
   ],
   ctaFinal: ["Suspensão fazendo barulho?", "Vem pro Jura."],
+  oQueE:
+    "A suspensão segura o carro no chão: amortecedores, molas, buchas e as demais peças que absorvem buraco e lombada. Quando gasta, o carro balança, o pneu gasta torto e a frenagem piora. A gente avalia peça por peça e mostra o que precisa de troca.",
+  duracao: undefined, // a confirmar com o dono (tempo médio do serviço)
+  recomendacao: undefined, // a confirmar com o dono (de quanto em quanto tempo fazer)
+  veiculos: undefined, // a confirmar com o dono (pra quais carros)
+  videos: [{ src: "/video/suspensao-amortecedor", poster: "/video/suspensao-amortecedor.webp", alt: "Mecânico do Jura Auto Center segurando um amortecedor" }],
 };
 
 /** Alinhamento e balanceamento (dono, 05/11/2026: o serviço mais procurado no Google não tinha página). */
@@ -268,6 +288,15 @@ export const alinhamento: PaginaServico = {
     duvidasComuns.estacionar,
   ],
   ctaFinal: ["Carro puxando?", "Vem pro Jura."],
+  oQueE:
+    "O alinhamento acerta o ângulo das rodas: é o que faz o carro andar reto e o pneu gastar por igual. O balanceamento acerta o peso de cada roda: é o que tira a tremedeira do volante. Os dois juntos deixam o carro firme e o pneu durando mais.",
+  duracao: undefined, // a confirmar com o dono (tempo médio do serviço)
+  recomendacao: undefined, // a confirmar com o dono (de quanto em quanto tempo fazer)
+  veiculos: undefined, // a confirmar com o dono (pra quais carros)
+  videos: [
+    { src: "/video/alinhamento-painel", poster: "/video/alinhamento-painel.webp", alt: "Painel da máquina de alinhamento do Jura Auto Center" },
+    { src: "/video/balanceamento-maquina", poster: "/video/balanceamento-maquina.webp", alt: "Máquina de balanceamento com o pneu, no Jura Auto Center" },
+  ],
 };
 
 /** Troca de óleo (dono, 24/11/2026: página simples, é pouco procurado; marcas grandes; flex, gasolina e etanol). */
@@ -335,6 +364,12 @@ export const oleo: PaginaServico = {
     duvidasComuns.estacionar,
   ],
   ctaFinal: ["Óleo vencendo?", "Vem pro Jura."],
+  oQueE:
+    "O óleo lubrifica o motor e segura o desgaste das peças por dentro. Com o tempo ele vence e deixa de proteger. A gente troca o óleo e o filtro juntos, no tipo que o manual do seu carro pede, e anota a próxima troca pra você.",
+  duracao: undefined, // a confirmar com o dono (tempo médio do serviço)
+  recomendacao: undefined, // a confirmar com o dono (de quanto em quanto tempo fazer)
+  veiculos: undefined, // a confirmar com o dono (pra quais carros)
+  videos: [{ src: "/video/oleo-mobil", poster: "/video/oleo-mobil.webp", alt: "Óleo Mobil de perto, na oficina do Jura Auto Center" }],
 };
 
 /** Revisão (dono, 24/11/2026: checar suspensão, freios, pneus e o resto que a oficina já faz). */
@@ -402,6 +437,12 @@ export const revisao: PaginaServico = {
     duvidasComuns.parcelar,
   ],
   ctaFinal: ["Vai viajar?", "Revisa no Jura."],
+  oQueE:
+    "A revisão é uma conferência item por item: suspensão, freios, pneus, alinhamento, balanceamento, óleo e filtro. No fim você sabe o que está bom, o que precisa de troca agora e o que pode esperar, com o preço de cada coisa antes de decidir.",
+  duracao: undefined, // a confirmar com o dono (tempo médio do serviço)
+  recomendacao: undefined, // a confirmar com o dono (de quanto em quanto tempo fazer)
+  veiculos: undefined, // a confirmar com o dono (pra quais carros)
+  videos: [{ src: "/video/revisao-elevador", poster: "/video/revisao-elevador.webp", alt: "Carro subindo no elevador da oficina do Jura Auto Center" }],
 };
 
 export const paginasServico = [freios, suspensao, alinhamento, oleo, revisao] as const;
