@@ -81,7 +81,7 @@ export function WhatsFloat() {
       <div
         data-local="barra"
         aria-hidden={escondido ? true : undefined}
-        className={`js-only whats-float fixed inset-x-0 bottom-(--cookie-h,0px) z-70 flex gap-2 border-t border-line bg-ink/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgb(0_0_0/0.35)] backdrop-blur-md transition-[transform,opacity] duration-200 ease-jura md:hidden ${some}`}
+        className={`js-only whats-float fixed inset-x-0 bottom-(--cookie-h,0px) z-70 flex gap-2 border-t border-line bg-ink/95 px-2.5 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgb(0_0_0/0.35)] backdrop-blur-md transition-[transform,opacity] duration-200 ease-jura md:hidden ${some}`}
       >
         <a
           href={href}
@@ -89,9 +89,9 @@ export function WhatsFloat() {
           rel="noopener noreferrer"
           data-local="flutuante"
           tabIndex={escondido ? -1 : undefined}
-          className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-sm bg-whats px-3 font-ui text-[0.8125rem] font-extrabold tracking-[0.04em] text-whats-ink uppercase active:scale-[0.985]"
+          className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-sm bg-whats px-3 font-ui text-[0.78rem] font-extrabold tracking-[0.03em] text-whats-ink uppercase active:scale-[0.985]"
         >
-          <WhatsAppIcon className="size-6 shrink-0" />
+          <WhatsAppIcon className="size-5 shrink-0" />
           <span className="truncate">{rotulo}</span>
         </a>
         <a
@@ -100,9 +100,9 @@ export function WhatsFloat() {
           data-local="barra-ligar"
           aria-label="Ligar para o Jura"
           tabIndex={escondido ? -1 : undefined}
-          className="grid size-12 shrink-0 place-items-center rounded-sm border-2 border-cream/50 text-cream transition-colors active:bg-cream/10"
+          className="grid size-11 shrink-0 place-items-center rounded-sm border-2 border-cream/50 text-cream transition-colors active:bg-cream/10"
         >
-          <PhoneIcon className="size-5" />
+          <PhoneIcon className="size-[1.1rem]" />
         </a>
       </div>
 
