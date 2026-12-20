@@ -1,20 +1,19 @@
-import { MapaConsentido } from "@/components/mapa-consentido";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { Diferenciais } from "@/components/diferenciais";
 import { Faq } from "@/components/faq";
 import { FaqSchema } from "@/components/faq-schema";
 import { Foto } from "@/components/foto";
-import { OndeEstamosCarrossel } from "@/components/carrossel";
-import { InstagramIcon, PhoneIcon, PinIcon, StarIcon, Stars, WhatsAppIcon } from "@/components/icons";
+import { HomeAvaliacoes } from "@/components/home-avaliacoes";
+import { HomeComoChegar } from "@/components/home-como-chegar";
+import { PinIcon, Stars } from "@/components/icons";
 import { SoNaViagem } from "@/components/promo";
 import { ChecklistViagem } from "@/components/natal";
 import { AbertoAgora } from "@/components/aberto-agora";
 import { BalcaoPneu } from "@/components/balcao-pneu";
 import { Reveal } from "@/components/reveal";
 import { Servicos } from "@/components/servicos";
-import { Btn, BtnWhats, Eyebrow, SpeedBars, Wrap } from "@/components/ui";
-import { avaliacoesGoogle, cta, faq, site, telefoneFixoLink } from "@/lib/site";
+import { Btn, BtnWhats, SpeedBars, Wrap } from "@/components/ui";
+import { cta, faq, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   description:
@@ -80,282 +79,122 @@ export default function Home() {
       </SoNaViagem>
 
       {/* ============================================================
-          3. SERVIÇOS
-          Grid bento: pneus ocupa 2x2 porque é a especialidade que
-          traz cliente. Os ícones são os oficiais do brand book.
+          2. SERVIÇOS: título e foto à esquerda (computador), lista à direita.
+          Pneu leva pro balcão da capa; os outros, pra página do serviço.
           ============================================================ */}
-      <section id="servicos" className="scroll-mt-20 py-14 lg:py-20">
+      <section id="servicos" className="scroll-mt-20 py-14 lg:py-24">
         <Wrap>
-          <Reveal className="mb-10 max-w-2xl lg:mb-12">
-            <Eyebrow>O que fazemos</Eyebrow>
-            <h2 className="text-[clamp(2rem,5vw,2.75rem)]">
-              Especialistas em <span className="text-jura-title">suspensão, freios e pneus</span>
-            </h2>
-            <p className="mt-4 leading-relaxed text-muted">
-              Pneu, alinhamento, balanceamento, freios, suspensão, amortecedores, óleo e revisão —
-              o que a maior parte dos carros de Araras precisa, feito bem feito.
-            </p>
-            <SpeedBars className="mt-6" />
-          </Reveal>
-
-          <Servicos />
-
-          <p className="mt-6 text-[0.9rem] text-muted">
-            Quer mais detalhes? Veja a página de{" "}
-            <Link href="/pneus" className="text-cream underline underline-offset-4">pneus</Link>, de{" "}
-            <Link href="/freios" className="text-cream underline underline-offset-4">freios</Link>, de{" "}
-            <Link href="/alinhamento-e-balanceamento" className="text-cream underline underline-offset-4">alinhamento e balanceamento</Link> ou de{" "}
-            <Link href="/suspensao" className="text-cream underline underline-offset-4">suspensão e amortecedores</Link>.
-          </p>
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <SpeedBars className="mb-5" />
+              <h2 className="text-[clamp(2.3rem,7vw,3.6rem)] leading-[0.95]">
+                O que o Jura <span className="text-jura-title">faz</span>
+              </h2>
+              <p className="mt-4 max-w-[40ch] leading-relaxed text-muted">
+                Pneu, suspensão e freio são a casa. Óleo e revisão também.
+              </p>
+              <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-[14px] lg:block">
+                <Foto src="/img/oficina-elevadores.webp" alt="Box com elevadores do Jura Auto Center" fill sizes="30vw" className="object-cover" />
+              </div>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <Servicos />
+              <p className="mt-5 text-[0.9rem] text-soft">
+                Não achou o que precisa?{" "}
+                <a href={cta.whatsPrincipal} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-cream underline underline-offset-4 hover:text-jura-text">
+                  Pergunta no WhatsApp
+                </a>
+                .
+              </p>
+            </Reveal>
+          </div>
         </Wrap>
       </section>
 
       {/* ============================================================
-          6. AVALIAÇÕES DO GOOGLE
-          Depoimentos reais, copiados do perfil do Jura no Google
-          (prints em /avaliacoes). Nunca inventar depoimento.
+          3. AVALIAÇÕES DO GOOGLE: faixa clara, quebra o ritmo escuro.
+          Depoimentos reais (avaliacoesGoogle). Nunca inventar.
           ============================================================ */}
-      <section id="avaliacoes" className="scroll-mt-20 border-y border-line bg-ink-deep py-14 lg:py-20">
+      <section id="avaliacoes" className="scroll-mt-20 bg-[#f3f3f2] py-14 text-ink lg:py-20">
         <Wrap>
-          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-xl">
-              <Eyebrow>Quem já passou por aqui</Eyebrow>
-              <h2 className="text-[clamp(2rem,5vw,2.75rem)]">O que dizem no Google</h2>
-              <p className="mt-4 leading-relaxed text-muted">
-                Mais de trezentas pessoas de Araras e região já avaliaram o Jura. A nota é essa,
-                e ela é pública.
-              </p>
+          <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+            <div className="flex items-center gap-4">
+              <span className="font-display text-[5rem] leading-[0.8] text-ink lg:text-[6.5rem]">{site.prova.nota}</span>
+              <div>
+                <Stars className="size-5" />
+                <p className="mt-1.5 font-ui text-[0.9rem] leading-tight font-bold">
+                  nota no Google
+                  <span className="block font-normal text-[#666]">mais de {site.prova.avaliacoes} avaliações</span>
+                </p>
+              </div>
             </div>
-
-            <div className="flex items-center gap-4 rounded-md border border-line bg-surface px-5 py-4">
-              <span className="font-display text-5xl leading-[0.85] text-offer">
-                {site.prova.nota}
-              </span>
-              <span className="text-[0.8125rem] text-soft">
-                <Stars className="mb-1 size-4" />
-                <br />
-                mais de {site.prova.avaliacoes} avaliações
-              </span>
-            </div>
-          </Reveal>
-
-          <div className="no-scrollbar -mx-5 grid snap-x snap-mandatory grid-flow-col auto-cols-[minmax(292px,1fr)] gap-3.5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
-            {avaliacoesGoogle.map((a) => (
-              <figure
-                key={a.nome}
-                className="flex snap-start flex-col gap-3.5 rounded-md border border-line bg-surface p-6"
-              >
-                <Stars className="size-[17px]" />
-                <p className="line-clamp-6 text-[0.9rem] leading-relaxed text-soft">{a.texto}</p>
-                <figcaption className="mt-auto border-t border-line pt-3.5">
-                  <b className="block font-ui text-[0.9rem] font-bold text-cream">{a.nome}</b>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <Reveal delay={0.1} className="mt-8 flex justify-center">
-            <Btn href={site.avaliarUrl} variant="ghost" external>
+            <Btn href={site.avaliarUrl} variant="red" external className="max-sm:w-full">
               <Stars className="size-4" />
               Deixar uma avaliação
             </Btn>
           </Reveal>
+          <HomeAvaliacoes />
         </Wrap>
       </section>
 
       {/* ============================================================
-          4. ONDE ESTAMOS
-          Mapa + endereço + a fachada, pra pessoa reconhecer o lugar
-          quando chegar na rua.
+          4. COMO CHEGAR (sem mapa: vídeo da fachada + botão do Google Maps)
           ============================================================ */}
-      <section
-        id="onde-estamos"
-        className="scroll-mt-20 border-y border-line bg-ink-deep py-14 lg:py-20"
-      >
+      <HomeComoChegar />
+
+      {/* ============================================================
+          5. POR QUE O POVO VOLTA: faixa vermelha, três motivos e três números.
+          ============================================================ */}
+      <section id="por-que" className="scroll-mt-20 bg-jura py-14 text-white lg:py-20">
         <Wrap>
-          <Reveal className="mb-10 max-w-2xl">
-            <h2 className="text-[clamp(2rem,5vw,2.75rem)]">Como chegar no Jura</h2>
-            <p className="mt-4 leading-relaxed text-muted">
-              Avenida Loreto, 889, no Campinho, com estacionamento próprio ao lado da loja.
-            </p>
+          <Reveal>
+            <h2 className="text-[clamp(2.2rem,7vw,3.6rem)] leading-[0.95] text-white">
+              Por que o povo volta pro Jura
+            </h2>
           </Reveal>
+          <Reveal delay={0.05}>
+            <Diferenciais />
+          </Reveal>
+        </Wrap>
+      </section>
 
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <Reveal className="grid content-start gap-6">
-              <div className="h-[220px] overflow-hidden rounded-md border border-line bg-surface">
-                <MapaConsentido />
-              </div>
-
-              <div className="border-l-[3px] border-jura pl-4.5">
-                <h3 className="mb-1.5 font-ui text-[1.05rem] font-bold">Endereço</h3>
-                <address className="text-[0.95rem] leading-relaxed text-muted not-italic">
-                  {site.endereco.rua}
-                  <br />
-                  {site.endereco.bairro}, {site.endereco.cidade}/{site.endereco.uf}
-                  <br />
-                  CEP {site.endereco.cep}
-                </address>
-              </div>
-
-              <div className="border-l-[3px] border-jura pl-4.5">
-                <h3 className="mb-1.5 font-ui text-[1.05rem] font-bold">Horário</h3>
-                <ul className="grid gap-1.5 text-[0.95rem]">
-                  {site.horario.map((h) => (
-                    <li key={h.dia} className="flex max-w-80 justify-between gap-4 text-muted">
-                      <span>{h.dia}</span>
-                      <b className="font-semibold text-cream">{h.hora}</b>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-3 text-[0.85rem] text-soft">
-                  Por ordem de chegada. Em dia cheio, quanto mais cedo melhor.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <Btn href={site.mapsUrl} variant="red" external evento="tracar_rota_click">
-                  <PinIcon className="size-5" />
-                  Traçar rota
-                </Btn>
-                <Btn href={cta.whatsFila} variant="quiet" external evento="fila_click">
-                  Ver como está a fila
-                </Btn>
-              </div>
+      {/* ============================================================
+          6. DÚVIDAS: título de um lado, perguntas do outro (computador)
+          ============================================================ */}
+      <section id="duvidas" className="scroll-mt-20 py-14 lg:py-20">
+        <Wrap>
+          <div className="grid gap-2 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+            <Reveal>
+              <h2 className="text-[clamp(2rem,6vw,3rem)] leading-[0.95]">
+                Perguntas que a gente <span className="text-jura-title">ouve todo dia</span>
+              </h2>
             </Reveal>
-
-            <Reveal delay={0.1} className="grid content-start gap-6">
-              <OndeEstamosCarrossel />
-
-              {/* Contato direto: número que se lê e se disca, sem esconder atrás
-                  de só um botão de WhatsApp. Quatro contatos, bem encaixados em 2x2. */}
-              <div className="grid gap-3 rounded-md border border-line bg-surface px-5 py-5 sm:grid-cols-2">
-                <a
-                  href={cta.whatsPrincipal}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 transition-colors hover:text-jura-text"
-                >
-                  <WhatsAppIcon className="size-5 shrink-0 text-whats" />
-                  <span>
-                    <span className="block text-[0.72rem] tracking-[0.08em] text-soft uppercase">
-                      WhatsApp
-                    </span>
-                    <b className="font-ui text-[0.975rem] font-bold">{site.whatsappExibicao}</b>
-                  </span>
-                </a>
-                <a
-                  href={telefoneFixoLink}
-                  className="flex items-center gap-3 transition-colors hover:text-jura-text"
-                >
-                  <PhoneIcon className="size-5 shrink-0 text-jura-title" />
-                  <span>
-                    <span className="block text-[0.72rem] tracking-[0.08em] text-soft uppercase">
-                      Telefone fixo
-                    </span>
-                    <b className="font-ui text-[0.975rem] font-bold">{site.telefoneFixo}</b>
-                  </span>
-                </a>
-                <a
-                  href={site.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 transition-colors hover:text-jura-text"
-                >
-                  <InstagramIcon className="size-5 shrink-0" />
-                  <span>
-                    <span className="block text-[0.72rem] tracking-[0.08em] text-soft uppercase">
-                      Instagram
-                    </span>
-                    <b className="font-ui text-[0.975rem] font-bold">@{site.instagram}</b>
-                  </span>
-                </a>
-                <a
-                  href={site.perfilGoogleUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 transition-colors hover:text-jura-text"
-                >
-                  <StarIcon className="size-5 shrink-0 text-offer" />
-                  <span>
-                    <span className="block text-[0.72rem] tracking-[0.08em] text-soft uppercase">
-                      Google
-                    </span>
-                    <b className="font-ui text-[0.975rem] font-bold">Ver perfil</b>
-                  </span>
-                </a>
-              </div>
+            <Reveal delay={0.05}>
+              <Faq />
             </Reveal>
           </div>
         </Wrap>
       </section>
 
       {/* ============================================================
-          5. POR QUE O JURA
-          Pilha numerada sem cards, sobre a textura de pneu da marca.
+          7. CHAMADA FINAL, curta
           ============================================================ */}
-      <section id="por-que" className="tread-bg relative scroll-mt-20 overflow-hidden py-14 lg:py-20">
-        <Wrap className="relative">
-          <Reveal className="max-w-2xl">
-            <Eyebrow>Por que escolher o Jura</Eyebrow>
-            <h2 className="text-[clamp(2rem,5vw,2.75rem)]">
-              Por que o povo volta <span className="text-jura-title">pro Jura</span>
-            </h2>
-          </Reveal>
-
-          <Diferenciais />
-        </Wrap>
-      </section>
-
-      {/* ============================================================
-          8. DÚVIDAS
-          ============================================================ */}
-      <section id="duvidas" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
-        <Wrap>
-          <Reveal className="max-w-2xl">
-            <h2 className="text-[clamp(2rem,5vw,2.75rem)]">
-              Perguntas que a gente <span className="text-jura-title">ouve todo dia</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <Faq />
-          </Reveal>
-        </Wrap>
-      </section>
-
-      {/* ============================================================
-          9. CTA FINAL
-          ============================================================ */}
-      <section className="relative overflow-hidden bg-[linear-gradient(120deg,#1a0d11_0%,var(--color-ink)_55%)] py-14 lg:py-20">
-        <Wrap className="relative">
-          <Reveal className="max-w-2xl">
-            <SpeedBars className="mb-6" />
-            <h2 className="text-[clamp(2.25rem,6vw,3.5rem)]">
-              Seu carro pediu cuidado?
-              <br />
-              <span className="text-jura-title">Vem pro Jura.</span>
-            </h2>
-            <div className="mt-8 flex flex-wrap gap-3.5">
-              <BtnWhats href={cta.whatsPrincipal} className="max-sm:w-full" local="cta-final">
-                Chamar no WhatsApp
-              </BtnWhats>
-              <Btn
-                href={site.mapsUrl}
-                variant="ghost"
-                className="max-sm:w-full"
-                external
-                evento="tracar_rota_click"
-                local="cta-final"
-              >
-                Traçar rota
-              </Btn>
-            </div>
-            <p className="mt-6 text-[0.875rem] text-soft">
-              Ou passa na{" "}
-              <Link href="#onde-estamos" className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 transition-colors hover:text-jura-text">
-                Avenida Loreto, 889
-              </Link>
-              , de segunda a sábado.
+      <section className="bg-[linear-gradient(120deg,#1a0d11_0%,var(--color-ink)_60%)] py-12 lg:py-16">
+        <Wrap className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+          <Reveal>
+            <p className="font-ui text-[clamp(2.2rem,8vw,3.6rem)] leading-none font-black italic">
+              Vem pro <span className="text-jura-title">Jura!</span>
             </p>
+            <p className="mt-2 text-[0.95rem] text-muted">{site.endereco.rua}, {site.endereco.bairro}. Segunda a sábado, por ordem de chegada.</p>
+          </Reveal>
+          <Reveal delay={0.05} className="flex flex-wrap gap-3.5">
+            <BtnWhats href={cta.whatsPrincipal} className="max-sm:w-full" local="cta-final">
+              Chamar no WhatsApp
+            </BtnWhats>
+            <Btn href={site.mapsUrl} variant="ghost" className="max-sm:w-full" external evento="tracar_rota_click" local="cta-final">
+              <PinIcon className="size-5" />
+              Traçar rota
+            </Btn>
           </Reveal>
         </Wrap>
       </section>

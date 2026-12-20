@@ -21,7 +21,7 @@ export function Faq({ itens = faq }: { itens?: readonly { q: string; a: string }
         ))}
       </div>
     </noscript>
-    <div className="js-only mt-8 max-w-3xl">
+    <div className="js-only mt-6 max-w-3xl lg:mt-0">
       {itens.map((item, i) => {
         const ativo = aberto === i;
         return (
@@ -32,7 +32,7 @@ export function Faq({ itens = faq }: { itens?: readonly { q: string; a: string }
                 onClick={() => setAberto(ativo ? null : i)}
                 aria-expanded={ativo}
                 aria-controls={`faq-${i}`}
-                className="flex w-full items-center justify-between gap-5 py-5.5 text-left font-ui text-[1.05rem] font-bold transition-colors duration-200 hover:text-jura-text"
+                className="flex w-full items-center justify-between gap-5 py-5.5 text-left font-ui text-[1.08rem] leading-snug font-bold transition-colors duration-200 hover:text-jura-text"
               >
                 {item.q}
                 <ChevronIcon

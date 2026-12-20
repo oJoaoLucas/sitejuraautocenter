@@ -103,7 +103,7 @@ export function ArvoreDePneus({ className = "" }: { className?: string }) {
 /** Seção "Checklist antes de viajar", logo abaixo da primeira tela. */
 export function ChecklistViagem() {
   return (
-    <section id="revisao-fim-de-ano" className="relative scroll-mt-20 overflow-hidden border-y-4 border-jura bg-ink-deep py-10 lg:py-20">
+    <section id="revisao-fim-de-ano" className="relative scroll-mt-20 overflow-hidden border-t-4 border-jura bg-ink-deep py-10 lg:py-20">
       {/* Celular: a árvore fica atrás do texto, apagadinha, pra seção não ficar comprida (dono, 28/11). */}
       <ArvoreDePneus className="pointer-events-none absolute -right-6 top-8 h-auto w-[190px] opacity-[0.22] lg:hidden" />
       <Wrap className="relative">
