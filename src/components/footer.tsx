@@ -73,7 +73,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="pt-2 md:pt-1">
-                <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="block leading-relaxed transition-colors hover:text-jura-text">
+                <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" data-evento="tracar_rota_click" className="block leading-relaxed transition-colors hover:text-jura-text">
                   <address className="not-italic">
                     {site.endereco.rua}
                     <br />

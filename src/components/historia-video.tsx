@@ -25,7 +25,6 @@ export function HistoriaVideo({
     if (!video) return;
     const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (menosMovimento.matches) return;
-    video.preload = "metadata";
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) video.play().catch(() => {});

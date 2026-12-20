@@ -96,6 +96,7 @@ export function WhatsFloat() {
         </a>
         <a
           href={celularLink}
+          data-evento="ligar_agora_click"
           data-local="barra-ligar"
           aria-label="Ligar para o Jura"
           tabIndex={escondido ? -1 : undefined}

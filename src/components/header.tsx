@@ -314,6 +314,7 @@ export function Header() {
             href={cta.whatsPrincipal}
             target="_blank"
             rel="noopener noreferrer"
+            data-local="menu"
             onClick={() => setAberto(false)}
             className="flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2.5 rounded-sm bg-whats font-ui text-[0.875rem] font-bold uppercase tracking-[0.05em] text-whats-ink"
           >
@@ -322,6 +323,8 @@ export function Header() {
           </a>
           <a
             href={celularLink}
+            data-evento="ligar_agora_click"
+            data-local="menu"
             aria-label="Ligar para o Jura"
             className="grid size-[52px] shrink-0 place-items-center rounded-sm border-2 border-cream/40 text-cream"
           >
