@@ -14,6 +14,8 @@ import { medicaoPermitida } from "./consentimento.ts";
  */
 
 export const ADS_ID = "AW-18451927105";
+/** Google Analytics 4 do Jura (conta Google do Jura, propriedade www.juraautocenter.com.br; ligado em 20/12/2026). */
+export const GA_ID = "G-0RDW5FXJQL";
 
 export type Evento =
   | "orcamento_pneus" // preparou um pedido para iniciar contato no WhatsApp
@@ -64,9 +66,11 @@ export function iniciarRastreio(): boolean {
   window.dataLayer ??= [];
   window.gtag ??= enfileirar;
   window.gtag("consent", "default", NEGADO);
-  window.gtag("consent", "update", { ...NEGADO, ad_storage: "granted", ad_user_data: "granted" });
+  window.gtag("consent", "update", { ...NEGADO, ad_storage: "granted", ad_user_data: "granted", analytics_storage: "granted" });
   window.gtag("js", new Date());
   window.gtag("config", ADS_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  // Analytics: visitas, páginas e os mesmos eventos de contato (o `gtag("event")` sem send_to vai pros dois).
+  window.gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
   window.juraAdsIniciado = true;
   return true;
 }
