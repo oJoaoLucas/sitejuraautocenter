@@ -17,10 +17,11 @@ import {
   site,
 } from "@/lib/site";
 
-// Título curto o bastante pra não cortar no Google (22/11: 504 aparições, 1 clique, posição 7).
-const titulo = "Pneus em Araras até 10x no cartão";
+// 20/12/2026: 755 aparições e 0 clique em 28 dias com "até 10x" no título (e 10x não entra em propaganda).
+// Agora o título fala o que a pessoa busca ("loja de pneus", "pneus araras") e a descrição, o que ela recebe.
+const titulo = "Loja de pneus em Araras: nacional, importado e remold";
 const descricao =
-  "Pneus nacionais, importados e remold em Araras/SP. Mande a medida ou foto do pneu no WhatsApp e receba o preço. Até 10x no cartão. Nota 4,9 no Google.";
+  "Manda a medida ou uma foto do pneu no WhatsApp e recebe o preço na hora. Pneu nacional, importado e remold, montagem na Av. Loreto, 889. Nota 4,9 no Google.";
 
 export const metadata: Metadata = {
   title: titulo,

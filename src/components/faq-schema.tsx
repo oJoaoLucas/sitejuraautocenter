@@ -31,7 +31,16 @@ export function ServicoSchema({ nome, descricao, rota }: { nome: string; descric
     areaServed: { "@type": "City", name: "Araras" },
     provider: { "@id": "https://juraautocenter.com.br" },
   };
+  /* Trilha (Início > serviço): o Google mostra no lugar do endereço cru no resultado. */
+  const trilha = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://juraautocenter.com.br" },
+      { "@type": "ListItem", position: 2, name: nome, item: `https://juraautocenter.com.br${rota}` },
+    ],
+  };
   return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, trilha]) }} />
   );
 }

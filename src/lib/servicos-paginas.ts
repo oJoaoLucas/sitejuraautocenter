@@ -208,7 +208,7 @@ export const alinhamento: PaginaServico = {
   rota: "/alinhamento-e-balanceamento",
   titulo: "Alinhamento e balanceamento em Araras",
   descricao:
-    "Alinhamento e balanceamento em Araras/SP. Carro puxando, volante torto ou tremendo? Atendimento por ordem de chegada, sem hora marcada. Nota 4,9 no Google.",
+    "Carro puxando, volante torto ou tremendo? Alinhamento e balanceamento na Av. Loreto, 889, por ordem de chegada, sem agendar. Chama no WhatsApp. Nota 4,9 no Google.",
   h1: ["Alinhamento e", "balanceamento", "em Araras"],
   lead: "Carro puxando, volante torto ou tremendo na estrada? A gente alinha e balanceia por ordem de chegada, e você sai com o carro andando reto.",
   whatsHref: whats("Olá! Vim pelo site e queria fazer alinhamento e balanceamento no meu carro."),

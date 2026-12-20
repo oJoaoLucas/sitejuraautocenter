@@ -14,12 +14,17 @@ import { QuoteForm } from "@/components/quote-form";
 import { Reveal } from "@/components/reveal";
 import { Servicos } from "@/components/servicos";
 import { Btn, BtnWhats, Eyebrow, SpeedBars, Wrap } from "@/components/ui";
+import { campanhaDoDia, ehViagem } from "@/lib/epoca";
 import { avaliacoesGoogle, celularLink, cta, faq, site, telefoneFixoLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   description:
     "Pneus, alinhamento, balanceamento, freios, suspensão, troca de óleo e revisão em Araras/SP. Desde 2019, mais de 10 mil carros e nota 4,9 no Google.",
 };
+
+/* Só a foto da campanha que vale no dia do build ganha prioridade: as duas com `priority`
+   viravam dois preloads e a capa demorava mais (20/12/2026, LCP 3,5 s no celular). */
+const viagemNoBuild = ehViagem(campanhaDoDia()?.id ?? null);
 
 export default function Home() {
   return (
@@ -40,7 +45,7 @@ export default function Home() {
                 src="/img/fachada-hero.webp"
                 alt="Fachada do Jura Auto Center aberta na Avenida Loreto, 889, em Araras"
                 fill
-                priority
+                priority={!viagemNoBuild}
                 sizes="100vw"
                 className="object-cover object-[58%_42%]"
               />
@@ -51,7 +56,7 @@ export default function Home() {
               src="/img/fachada-noite.webp"
               alt="Fachada do Jura Auto Center à noite, com o letreiro aceso, na Avenida Loreto, 889, em Araras"
               fill
-              priority
+              priority={viagemNoBuild}
               sizes="100vw"
               className="object-cover object-[60%_45%]"
             />
