@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * Vídeo curto da loja nova (drone). Parado e só com o pôster pra quem pede
@@ -19,14 +19,13 @@ export function HistoriaVideo({
   className?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [parado, setParado] = useState(true);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
     const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (menosMovimento.matches) return;
-    setParado(false);
+    video.preload = "metadata";
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) video.play().catch(() => {});
@@ -44,7 +43,7 @@ export function HistoriaVideo({
       muted
       loop
       playsInline
-      preload={parado ? "none" : "metadata"}
+      preload="none"
       poster={poster}
       aria-label={rotulo}
       className={className}
