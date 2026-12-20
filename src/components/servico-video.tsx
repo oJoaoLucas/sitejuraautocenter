@@ -23,8 +23,9 @@ export function ServicoVideo({
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setParado(true);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      queueMicrotask(() => setParado(true));
       return;
     }
     const io = new IntersectionObserver(
