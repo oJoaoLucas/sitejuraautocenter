@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 const HORARIO: Record<number, [number, number] | undefined> = {
   1: [450, 1050], 2: [450, 1050], 3: [450, 1050], 4: [450, 1050], 5: [450, 1050], 6: [450, 720],
 };
-/* Dias que a loja não abre (horário de fim de ano 2026, decidido pelo dono em 13/12/2026). */
-const FECHADO = new Set(["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"]);
+/* Dias que a loja não abre (horário de fim de ano 2026, decidido pelo dono em 13 e 21/12/2026). */
+const FECHADO = new Set(["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-02"]);
 const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 
 function agoraEmAraras(d = new Date()) {
