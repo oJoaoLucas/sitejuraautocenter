@@ -75,9 +75,9 @@ export function iniciarRastreio(): boolean {
   return true;
 }
 
-/** Remove cookies Ads acessíveis neste domínio; cookies do Google não são acessíveis. */
-function limparCookiesAds() {
-  const nomes = document.cookie.split(";").map((item) => item.trim().split("=")[0]).filter((nome) => /^_gcl_/.test(nome));
+/** Remove os cookies do Ads (`_gcl_*`) e do Analytics (`_ga`, `_ga_*`, `_gid`) deste domínio; os do google.com não são acessíveis. */
+function limparCookiesDeMedicao() {
+  const nomes = document.cookie.split(";").map((item) => item.trim().split("=")[0]).filter((nome) => /^(_gcl_|_ga$|_ga_|_gid$)/.test(nome));
   const partes = window.location.hostname.split(".");
   const dominios = ["", ...partes.map((_, i) => partes.slice(i).join("."))];
   for (const nome of nomes) for (const dominio of dominios) {
@@ -86,10 +86,13 @@ function limparCookiesAds() {
 }
 
 export function revogarRastreio() {
-  if (!window.juraAdsIniciado) return;
+  // Medição não começou nesta página (já tinha recusado antes): só apaga o que sobrou.
+  if (!window.juraAdsIniciado) { limparCookiesDeMedicao(); return; }
+  // Desliga o Analytics antes de limpar, pra ele não gravar o cookie de novo até a página recarregar.
+  (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = true;
   window.gtag?.("consent", "update", NEGADO);
   window.juraAdsIniciado = false;
-  limparCookiesAds();
+  limparCookiesDeMedicao();
   window.location.reload();
 }
 

@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { mascararMedidaPneu, normalizarMedidaPneu, quantidadePneusValida } from "../src/lib/medida-pneu.ts";
-import { eventoValido, hostLocal, iniciarRastreio, rastrear } from "../src/lib/rastreio.ts";
+import { eventoValido, GA_ID, hostLocal, iniciarRastreio, rastrear, revogarRastreio } from "../src/lib/rastreio.ts";
 
 const consentimentoAceito = () => JSON.stringify({ versao: 1, anuncios: true, mapa: false, atualizadoEm: Date.now() });
 const windowAnterior = globalThis.window;
 const infoAnterior = console.info;
+const documentAnterior = globalThis.document;
 afterEach(() => {
   globalThis.window = windowAnterior;
+  globalThis.document = documentAnterior;
   console.info = infoAnterior;
 });
 
@@ -98,4 +100,38 @@ test("um clique antes do carregamento da tag fica na fila", () => {
 test("ignora identificadores de evento desconhecidos", () => {
   for (const valor of [undefined, "", "purchase", "qualquer_evento"]) assert.equal(eventoValido(valor), false);
   assert.equal(eventoValido("fila_click"), true);
+});
+
+/** Guarda os cookies como o navegador: apaga só quando o domínio bate com o de quem gravou. */
+function potinho(inicial) {
+  const potes = new Map(inicial);
+  return {
+    potes,
+    get cookie() { return [...potes.keys()].map((n) => `${n}=1`).join("; "); },
+    set cookie(texto) {
+      const nome = texto.split("=")[0];
+      const dominio = /Domain=([^;]+)/.exec(texto)?.[1] ?? "";
+      if (/Max-Age=0/.test(texto) && potes.get(nome) === dominio) potes.delete(nome);
+    },
+  };
+}
+const COOKIES = [["_ga", "juraautocenter.com.br"], ["_ga_0RDW5FXJQL", "juraautocenter.com.br"], ["_gid", ""], ["_gcl_au", "juraautocenter.com.br"], ["_gato", ""], ["preferencia", ""]];
+
+test("recusar apaga os cookies do Analytics e do Ads, desliga o Analytics e recarrega uma vez", () => {
+  let recargas = 0;
+  globalThis.document = potinho(COOKIES);
+  globalThis.window = { juraAdsIniciado: true, gtag() {}, location: { hostname: "juraautocenter.com.br", reload: () => { recargas++; } } };
+  revogarRastreio();
+  assert.deepEqual([...document.potes.keys()], ["_gato", "preferencia"]);
+  assert.equal(window[`ga-disable-${GA_ID}`], true);
+  assert.equal(recargas, 1);
+});
+
+test("quem já tinha recusado antes perde os cookies que sobraram, sem recarregar", () => {
+  let recargas = 0;
+  globalThis.document = potinho(COOKIES);
+  globalThis.window = { location: { hostname: "juraautocenter.com.br", reload: () => { recargas++; } } };
+  revogarRastreio();
+  assert.deepEqual([...document.potes.keys()], ["_gato", "preferencia"]);
+  assert.equal(recargas, 0);
 });
