@@ -51,9 +51,9 @@ export function ServicoPagina({ d }: { d: PaginaServico }) {
           ============================================================ */}
       <section
         id="inicio"
-        className="relative overflow-hidden bg-[#f3f3f2] pt-[72px] text-ink lg:flex lg:min-h-[100svh] lg:items-center lg:bg-ink lg:pt-[130px] lg:pb-14 lg:text-cream"
+        className="relative overflow-hidden bg-[#f3f3f2] text-ink lg:flex lg:min-h-[100svh] lg:items-center lg:bg-ink lg:pt-[130px] lg:pb-14 lg:text-cream"
       >
-        <div className="relative h-[140px] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[34%] lg:h-auto">
+        <div className="relative h-[212px] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[34%] lg:h-auto">
           <Foto
             src={d.fotoServico}
             alt={d.altServico}

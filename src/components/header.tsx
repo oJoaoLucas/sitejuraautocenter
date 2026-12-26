@@ -127,7 +127,7 @@ export function Header() {
         className={`fixed inset-x-0 top-(--faixa) z-60 flex items-center border-b transition-all duration-300 ease-jura ${
           preso || aberto
             ? "h-16 border-line bg-ink/95 shadow-[0_10px_30px_rgb(0_0_0/0.4)] backdrop-blur-md"
-            : "h-[76px] border-transparent bg-linear-to-b from-black/60 to-transparent"
+            : "h-[76px] border-transparent bg-linear-to-b from-black/60 to-transparent bg-no-repeat"
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1280px] items-center gap-4 px-5 sm:px-8 lg:px-8 xl:gap-6 xl:px-12">
