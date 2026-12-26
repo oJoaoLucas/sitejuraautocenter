@@ -53,6 +53,10 @@ html[data-promo] { --faixa: 2.75rem; }
     scroll-behavior: smooth;
     scroll-padding-top: calc(84px + var(--faixa));
     scroll-padding-bottom: calc(var(--cookie-h, 0px) + 24px);
+    /* A página não descola das bordas ao puxar (sem o elástico do celular), igual ao site do Titans (dono, 26/12/2026).
+       Onde o aparelho ainda deixar puxar, aparece a cor do rodapé. */
+    overscroll-behavior-y: none;
+    background-color: #0e0e0e;
   }
   body {
     background-color: var(--color-ink);
