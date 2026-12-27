@@ -9,7 +9,7 @@
 export const MENSAGEM_REVISAO = "Olá! Vim pelo site e quero fazer a REVISÃO DE FIM DE ANO do meu carro antes de viajar.";
 export const MENSAGEM_VOLTA = "Olá! Vim pelo site. Voltei de viagem e quero conferir o alinhamento e os pneus do carro.";
 
-export type IdCampanha = "black" | "viagem" | "ultima-semana" | "natal" | "festas" | "ano-novo" | "volta";
+export type IdCampanha = "black" | "viagem" | "ultima-semana" | "natal" | "festas" | "fechado" | "fechado-2027" | "ano-novo" | "volta";
 
 export type Campanha = {
   id: IdCampanha;
@@ -29,6 +29,8 @@ export type Campanha = {
   mensagem: string | null;
   /** Clima de Natal (floco na faixa, gorro no logo). */
   natal: boolean;
+  /** Frase com data marcada: só aparece depois que o aparelho confere o dia (o HTML do build sai sem ela). */
+  datada?: boolean;
 };
 
 export const campanhas: readonly Campanha[] = [
@@ -77,19 +79,45 @@ export const campanhas: readonly Campanha[] = [
     natal: true,
   },
   {
+    /* Recesso de 31/12 a 02/01. Vale até a loja fechar na quarta, 30/12, às 17h30. */
     id: "festas",
     inicio: "2026-12-26T00:00:00-03:00",
-    fim: "2027-01-01T00:00:00-03:00",
-    titulo: "Boas festas",
-    texto: "Vai pegar estrada no Ano Novo? Revisa antes",
-    textoCurto: "revisa antes",
+    fim: "2026-12-30T17:30:00-03:00",
+    titulo: "Fecha 31/12",
+    texto: "e reabre 04/01. Revisa antes, até quarta, 30/12",
+    textoCurto: "revisa até 30",
     botao: "Pedir revisão",
     mensagem: MENSAGEM_REVISAO,
     natal: true,
+    datada: true,
+  },
+  {
+    id: "fechado",
+    inicio: "2026-12-30T17:30:00-03:00",
+    fim: "2027-01-01T00:00:00-03:00",
+    titulo: "Boas festas",
+    texto: "Fechado de 31/12 a 02/01. Voltamos segunda, 04/01, às 7h30",
+    textoCurto: "voltamos 04/01",
+    botao: null,
+    mensagem: null,
+    natal: true,
+    datada: true,
+  },
+  {
+    id: "fechado-2027",
+    inicio: "2027-01-01T00:00:00-03:00",
+    fim: "2027-01-04T00:00:00-03:00",
+    titulo: "Feliz 2027",
+    texto: "Voltamos segunda, 04/01, às 7h30",
+    textoCurto: "voltamos 04/01",
+    botao: null,
+    mensagem: null,
+    natal: true,
+    datada: true,
   },
   {
     id: "ano-novo",
-    inicio: "2027-01-01T00:00:00-03:00",
+    inicio: "2027-01-04T00:00:00-03:00",
     fim: "2027-01-07T00:00:00-03:00",
     titulo: "Feliz 2027",
     texto: "Obrigado por confiar o seu carro no Jura",

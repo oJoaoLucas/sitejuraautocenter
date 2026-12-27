@@ -102,11 +102,17 @@ test("consentimento negado precede config; personalização permanece negada", (
   assert.equal(window.dataLayer[1][1], "update");
   assert.equal(window.dataLayer[1][2].ad_storage, "granted");
   assert.equal(window.dataLayer[1][2].ad_personalization, "denied");
-  assert.equal(window.dataLayer[1][2].analytics_storage, "denied");
-  assert.equal(window.dataLayer[3][0], "config");
-  assert.equal(window.dataLayer[3][2].allow_ad_personalization_signals, false);
+  assert.equal(window.dataLayer[0][2].analytics_storage, "denied");
+  assert.equal(window.dataLayer[0][2].ad_user_data, "denied");
+  assert.equal(window.dataLayer[0][2].ad_personalization, "denied");
+  assert.equal(window.dataLayer[1][2].analytics_storage, "granted");
+  for (const i of [3, 4]) { // Ads e Analytics
+    assert.equal(window.dataLayer[i][0], "config");
+    assert.equal(window.dataLayer[i][2].allow_google_signals, false);
+    assert.equal(window.dataLayer[i][2].allow_ad_personalization_signals, false);
+  }
   assert.equal(iniciarRastreio(), true);
-  assert.equal(window.dataLayer.length, 4);
+  assert.equal(window.dataLayer.length, 5);
 });
 
 test("eventos após recusar são descartados, não recuperados se aceitar depois", () => {
@@ -116,11 +122,11 @@ test("eventos após recusar são descartados, não recuperados se aceitar depois
   assert.equal(window.dataLayer, undefined);
   salvarConsentimento({ anuncios: true, mapa: true });
   iniciarRastreio();
-  assert.equal(window.dataLayer.length, 4);
+  assert.equal(window.dataLayer.length, 5);
   assert.equal(window.dataLayer.some((c) => c[0] === "event"), false);
   rastrear("telefone_click");
-  assert.equal(window.dataLayer.length, 6);
-  assert.equal(window.dataLayer[4][1], "telefone_click");
+  assert.equal(window.dataLayer.length, 7);
+  assert.equal(window.dataLayer[5][1], "telefone_click");
 });
 
 test("revogar bloqueia novos eventos, nega uso e recarrega; cookies necessários preservados", () => {

@@ -11,12 +11,11 @@ test("export nasce sem terceiros opcionais e com contato seguro sem JavaScript",
     assert.match(html, /<main\b[^>]*id="conteudo"[^>]*tabindex="-1"/i);
     assert.match(html, />Cookies<\/button>/);
     if (pagina === "index" || pagina === "pneus") {
-      const formulario = html.match(/<form\b[\s\S]*?<\/form>/)?.[0];
-      assert.ok(formulario, pagina);
-      assert.match(formulario, /<button\b(?=[^>]*type="submit")(?=[^>]*disabled="")[^>]*>/);
-      assert.match(formulario, /<input\b(?=[^>]*name="medida")(?=[^>]*disabled="")[^>]*>/);
-      assert.match(formulario, /<select\b(?=[^>]*name="qtd")(?=[^>]*disabled="")[^>]*>/);
-      assert.match(formulario, /<noscript>[\s\S]*?href="https:\/\/wa\.me\//);
+      // Balcão do pneu: o contato já vem pronto no HTML, funciona sem JavaScript.
+      const balcao = html.match(/<a\b[^>]*data-evento="orcamento_pneus"[^>]*>/)?.[0];
+      assert.ok(balcao, pagina);
+      assert.match(balcao, /href="https:\/\/wa\.me\/5519997818371\?text=/);
+      assert.match(balcao, /rel="noopener noreferrer"/);
     }
   }
 });

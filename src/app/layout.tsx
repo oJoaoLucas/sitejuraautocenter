@@ -36,8 +36,7 @@ export const metadata: Metadata = {
     default: "Jura Auto Center Araras: Pneus, Alinhamento e Freios",
     template: "%s | Jura Auto Center",
   },
-  description:
-    "Pneus, alinhamento, balanceamento, suspensão e freios em Araras/SP há 7 anos. Mais de 10 mil carros atendidos e nota 4,9 no Google. Orçamento pelo WhatsApp.",
+  description: `Pneus, alinhamento, balanceamento, suspensão e freios em Araras/SP há ${site.prova.anos} anos. Mais de 10 mil carros atendidos e nota 4,9 no Google. Orçamento pelo WhatsApp.`,
   keywords: [
     "pneus araras", "borracharia araras", "alinhamento araras",
     "balanceamento araras", "oficina araras", "suspensão araras",
@@ -104,6 +103,17 @@ const schema = {
       dayOfWeek: ["Saturday"],
       opens: "07:30",
       closes: "12:00",
+    },
+  ],
+  /* Fim de ano: fechado o dia todo (00:00 a 00:00 é o formato do Google pra "fechado").
+     Passada a data o Google ignora. */
+  specialOpeningHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      validFrom: "2026-12-31",
+      validThrough: "2027-01-02",
+      opens: "00:00",
+      closes: "00:00",
     },
   ],
   /* Ponto do perfil do Google Maps (24/11/2026). */

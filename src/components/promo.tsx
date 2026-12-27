@@ -43,6 +43,8 @@ export function useNatal(): boolean {
 /** Tarja fixa acima do menu, em todas as páginas. A altura vem de `--faixa` (globals.css). */
 export function FaixaPromo() {
   const id = useCampanha();
+  // false no HTML do build e na hidratação; true já no aparelho do cliente.
+  const noAparelho = useSyncExternalStore(semInscricao, () => true, () => false);
   const c = id ? campanhas.find((x) => x.id === id) ?? null : null;
 
   // Sem campanha: solta o espaço que a tarja ocupava.
@@ -71,6 +73,8 @@ export function FaixaPromo() {
   const classe =
     "faixa-promo fixed inset-x-0 top-0 z-61 flex h-(--faixa) items-center justify-center gap-x-2.5 bg-jura px-3 text-[0.8125rem] text-white sm:gap-x-3.5";
   const luzes = c.natal ? <PiscaPisca /> : null;
+  // O site é estático: aviso com data não vai no HTML, senão ficaria velho até a próxima publicação.
+  if (c.datada && !noAparelho) return <>{luzes}<div className={classe} /></>;
   if (!c.mensagem) return <>{luzes}<div className={classe}>{conteudo}</div></>;
   return (
     <>

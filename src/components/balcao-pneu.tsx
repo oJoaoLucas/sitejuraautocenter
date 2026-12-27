@@ -21,8 +21,11 @@ export function BalcaoPneu({ local }: { local: string }) {
   const [qtd, setQtd] = useState(4);
 
   const final = outra ? normalizarMedidaPneu(digitada) ?? "" : medida;
-  const href = whats(mensagemPneus({ quantidade: qtd, medida: final }));
-  const rotulo = final ? `Pedir preço do ${final}` : "Não sei a medida, mandar foto";
+  const incompleta = outra && digitada.trim() !== "" && !final;
+  const href = whats(mensagemPneus({ quantidade: qtd, medida: final, digitada: incompleta ? digitada : undefined }));
+  const rotulo = final
+    ? `Pedir preço do ${final}`
+    : incompleta ? "Pedir preço mesmo assim" : "Não sei a medida, mandar foto";
 
   function escolherAro(a: Aro) {
     setAro(a);
@@ -87,12 +90,16 @@ export function BalcaoPneu({ local }: { local: string }) {
             placeholder={`185/65 R${aro ?? 15}`}
             value={digitada}
             onChange={(e) => setDigitada(mascararMedidaPneu(e.target.value))}
+            aria-describedby={incompleta ? `${id}-aviso` : undefined}
             className="mt-1 block h-12 w-full max-w-60 rounded-[10px] border-2 border-ink bg-white px-3 font-display text-[1.6rem] tracking-[0.04em] text-ink outline-none focus:border-jura"
           />
+          <p id={`${id}-aviso`} aria-live="polite" className="mt-1.5 text-[0.85rem] text-jura">
+            {incompleta ? "Confere a medida. Ex.: 185/65 R15" : ""}
+          </p>
         </div>
       )}
 
-      {final && (
+      {(final || incompleta) && (
         <div role="group" aria-label="Quantos pneus" className="mt-4 flex items-center gap-2 text-[0.9rem] text-[#555]">
           <span className="mr-1">Quantos?</span>
           {[1, 2, 4].map((n) => (

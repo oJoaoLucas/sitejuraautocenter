@@ -11,6 +11,13 @@ export function whats(mensagem: string): string {
   return `https://wa.me/${WHATS_NUMERO}?text=${encodeURIComponent(mensagem)}`;
 }
 
+/** Anos completos desde a fundação (15/06/2019), no calendário de Brasília. */
+export function anosEmAraras(agora: Date = new Date()): number {
+  const hoje = new Date(agora.getTime() - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const ano = Number(hoje.slice(0, 4));
+  return ano - 2019 - (hoje.slice(5) < "06-15" ? 1 : 0);
+}
+
 export const site = {
   nome: "Jura Auto Center",
   assinatura: "Vem pro Jura!",
@@ -50,7 +57,7 @@ export const site = {
     carros: "10.000",
     // Calculado a partir da fundação em vez de fixo: não fica errado
     // com o tempo só porque ninguém lembrou de atualizar um número.
-    anos: new Date().getFullYear() - 2019,
+    anos: anosEmAraras(),
     fundacao: "15/06/2019",
     mudanca: "14/02/2024",
   },
@@ -83,17 +90,24 @@ export function mensagemPneus({
   quantidade,
   medida,
   promo,
+  digitada,
 }: {
   quantidade: number;
   /** Vazio = a pessoa não sabe a medida e vai mandar foto do pneu. */
   medida: string;
   /** Nome da promoção valendo ("Black November"): entra na mensagem pro atendimento saber de onde veio. */
   promo?: string;
+  /** Texto de "Outra medida" que não fechou uma medida válida: vai junto pra não se perder. */
+  digitada?: string;
 }): string {
   const pneus = quantidade === 1 ? "1 pneu" : `${quantidade} pneus`;
   const preco = promo
     ? `Podem me passar o preço da ${promo}, à vista e parcelado?`
     : "Podem me passar o valor à vista e parcelado?";
+
+  if (!medida && digitada?.trim()) {
+    return `Olá! Vim pelo site e queria orçamento de ${pneus}. Digitei a medida assim: ${digitada.trim()}, mas não sei se está certa. Posso mandar uma foto do pneu. ${preco}`;
+  }
 
   return medida
     ? `Olá! Vim pelo site e queria orçamento de ${pneus} na medida ${medida}. ${preco}`

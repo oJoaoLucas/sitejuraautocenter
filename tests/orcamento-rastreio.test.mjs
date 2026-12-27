@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { mascararMedidaPneu, normalizarMedidaPneu, quantidadePneusValida } from "../src/lib/medida-pneu.ts";
+import { anosEmAraras, mensagemPneus } from "../src/lib/site.ts";
 import { eventoValido, GA_ID, hostLocal, iniciarRastreio, rastrear, revogarRastreio } from "../src/lib/rastreio.ts";
 
 const consentimentoAceito = () => JSON.stringify({ versao: 1, anuncios: true, mapa: false, atualizadoEm: Date.now() });
@@ -41,6 +42,29 @@ test("máscara monta a medida a partir de até sete números", () => {
     ["205/55 ZR16 91V", "205/55 R16"], ["abc", ""],
   ]) assert.equal(mascararMedidaPneu(entrada), esperado, entrada);
   assert.equal(normalizarMedidaPneu(mascararMedidaPneu("1856515")), "185/65 R15");
+});
+
+test("polegadas e medida sem perfil não viram outra medida na máscara", () => {
+  const digitar = (texto) => [...texto].reduce((campo, letra) => mascararMedidaPneu(campo + letra), "");
+  for (const [entrada, esperado] of [["31x10.50 R15", "31x10.50 R15"], ["185R14", "185 R14"], ["7.50 R16", "7.50 R16"], ["1856515", "185/65 R15"]]) {
+    assert.equal(normalizarMedidaPneu(digitar(entrada)), esperado, `digitando ${entrada}`);
+    assert.equal(normalizarMedidaPneu(mascararMedidaPneu(entrada)), esperado, `colando ${entrada}`);
+  }
+  // Teclado só de números: não pode inventar uma medida válida.
+  for (const numeros of ["31105015", "3095015", "3512501"]) assert.equal(normalizarMedidaPneu(mascararMedidaPneu(numeros)), null, numeros);
+});
+
+test("medida incompleta vai na mensagem em vez de virar 'não sei a medida'", () => {
+  const texto = mensagemPneus({ quantidade: 4, medida: "", digitada: "175/70 R1" });
+  assert.match(texto, /175\/70 R1/);
+  assert.doesNotMatch(texto, /não sei a medida/);
+  assert.match(mensagemPneus({ quantidade: 4, medida: "" }), /não sei a medida/);
+});
+
+test("anos em Araras só vira no aniversário (15/06)", () => {
+  for (const [dia, anos] of [["2026-12-27T12:00:00-03:00", 7], ["2027-01-01T00:00:00-03:00", 7], ["2027-06-14T23:59:00-03:00", 7], ["2027-06-15T00:00:00-03:00", 8]]) {
+    assert.equal(anosEmAraras(new Date(dia)), anos, dia);
+  }
 });
 
 test("aceita somente as quantidades previstas no formulário", () => {
@@ -88,13 +112,13 @@ test("cada ação pública gera um evento descritivo e uma conversão distinta",
 test("um clique antes do carregamento da tag fica na fila", () => {
   globalThis.window = { location: { hostname: "juraautocenter.com.br", pathname: "/" }, localStorage: { getItem: consentimentoAceito } };
   rastrear("whatsapp_click", { local: "hero" });
-  assert.equal(window.dataLayer.length, 6);
+  assert.equal(window.dataLayer.length, 7);
   // O gtag.js ignora comandos enviados como array: a fila precisa guardar `arguments`.
   for (const comando of window.dataLayer) assert.equal(Object.prototype.toString.call(comando), "[object Arguments]");
   assert.equal(window.dataLayer[0][0], "consent");
   assert.equal(window.dataLayer[0][1], "default");
-  assert.equal(window.dataLayer[4][1], "whatsapp_click");
-  assert.equal(window.dataLayer[5][1], "conversion");
+  assert.equal(window.dataLayer[5][1], "whatsapp_click");
+  assert.equal(window.dataLayer[6][1], "conversion");
 });
 
 test("ignora identificadores de evento desconhecidos", () => {
