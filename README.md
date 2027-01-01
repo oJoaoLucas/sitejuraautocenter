@@ -8,7 +8,7 @@
 # Jura Auto Center — site oficial
 
 **Pneu, freio e suspensão em Araras/SP.** Um site rápido, feito pra virar conversa no WhatsApp,<br/>
-que **troca de roupa sozinho conforme a época do ano**: Black November, Natal, Ano Novo e volta das férias.
+que **troca de roupa sozinho conforme a época do ano**: Black November, Natal e o verão de janeiro.
 
 [**juraautocenter.com.br**](https://juraautocenter.com.br)
 
@@ -29,9 +29,10 @@ Passou a campanha, ele volta ao normal sozinho.
 | 01/12 → 17/12 | **Vai viajar?** | Logo com gorro, pisca-pisca, "Revisão de fim de ano" e checklist antes de viajar |
 | 18/12 → 24/12 | **Última semana** | "Ainda dá tempo de revisar antes do Natal" |
 | 25/12 | **Feliz Natal** | Faixa só de recado, sem botão |
-| 26/12 → 31/12 | **Boas festas** | Clima de fim de ano |
-| 01/01 → 06/01 | **Feliz 2027** | Virada do ano |
-| 07/01 → 20/01 | **Voltou de viagem?** | Chamada pra conferir alinhamento e pneus depois da estrada |
+| 26/12 → 31/12 | **Boas festas** | Clima de fim de ano e aviso do recesso |
+| 01/01 → 03/01 | **Feliz 2027** | Logo com óculos de sol, onda de verão e aviso de quando reabre |
+| 04/01 → 17/01 | **Voltou de viagem?** | Chamada pra conferir alinhamento e pneus depois da estrada |
+| 18/01 → 31/01 | **Vai viajar?** | Chamada pra revisar pneu, freio e suspensão antes de sair |
 
 O calendário todo mora em [`src/lib/epoca.ts`](src/lib/epoca.ts), com testes em [`tests/epoca.test.mjs`](tests/epoca.test.mjs).
 
@@ -120,7 +121,8 @@ npx serve out -p 3000
 ```text
 http://localhost:3000/?data=2026-11-20   → Black November
 http://localhost:3000/?data=2026-12-10   → Natal (Vai viajar?)
-http://localhost:3000/?data=2027-01-10   → Voltou de viagem?
+http://localhost:3000/?data=2027-01-12   → Voltou de viagem?
+http://localhost:3000/?data=2027-01-20   → Vai viajar? (verão)
 ```
 
 Em produção o parâmetro é ignorado: vale sempre a data de verdade.

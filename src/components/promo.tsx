@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
-import { agoraDaPagina, campanhaDoDia, campanhas, ehNatal, ehViagem, type IdCampanha } from "@/lib/epoca";
+import { agoraDaPagina, campanhaDoDia, campanhas, ehNatal, ehVerao, ehViagem, type IdCampanha } from "@/lib/epoca";
 import { whats } from "@/lib/site";
-import { ArrowIcon, FlocoIcon } from "./icons";
+import { ArrowIcon, FlocoIcon, SolIcon } from "./icons";
 import { PiscaPisca } from "./natal";
+import { OndaVerao } from "./verao";
 
 function semInscricao() { return () => {}; }
 /* O site é estático: o HTML guarda a campanha que valia no dia do build (`data-campanha` no <html>).
@@ -35,9 +36,12 @@ export function SoNaViagem({ children, fallback = null }: { children: ReactNode;
   return ehViagem(useCampanha()) ? children : fallback;
 }
 
-/** Logo com gorro e enfeites de Natal (01/12 a 06/01). */
-export function useNatal(): boolean {
-  return ehNatal(useCampanha());
+/** Logo da época: gorro no Natal (dezembro), óculos de sol em janeiro, o de sempre no resto do ano. */
+export function useLogoDaEpoca(): string {
+  const id = useCampanha();
+  if (ehNatal(id)) return "/logo/jura-uniforme-natal.png";
+  if (ehVerao(id)) return "/logo/jura-oculos.svg";
+  return "/logo/jura-uniforme.png";
 }
 
 /** Tarja fixa acima do menu, em todas as páginas. A altura vem de `--faixa` (globals.css). */
@@ -57,7 +61,8 @@ export function FaixaPromo() {
   const conteudo = (
     <>
       <span className="inline-flex items-center gap-1.5 font-display text-[1.05rem] leading-none tracking-[0.03em] whitespace-nowrap uppercase sm:text-[1.2rem]">
-        {c.natal && <FlocoIcon className="size-4" />}
+        {c.clima === "natal" && <FlocoIcon className="size-4" />}
+        {c.clima === "verao" && <SolIcon className="size-4 text-offer" />}
         {c.titulo}
       </span>
       <span className="hidden sm:inline">{c.texto}</span>
@@ -72,13 +77,13 @@ export function FaixaPromo() {
   );
   const classe =
     "faixa-promo fixed inset-x-0 top-0 z-61 flex h-(--faixa) items-center justify-center gap-x-2.5 bg-jura px-3 text-[0.8125rem] text-white sm:gap-x-3.5";
-  const luzes = c.natal ? <PiscaPisca /> : null;
+  const enfeite = c.clima === "natal" ? <PiscaPisca /> : c.clima === "verao" ? <OndaVerao /> : null;
   // O site é estático: aviso com data não vai no HTML, senão ficaria velho até a próxima publicação.
-  if (c.datada && !noAparelho) return <>{luzes}<div className={classe} /></>;
-  if (!c.mensagem) return <>{luzes}<div className={classe}>{conteudo}</div></>;
+  if (c.datada && !noAparelho) return <>{enfeite}<div className={classe} /></>;
+  if (!c.mensagem) return <>{enfeite}<div className={classe}>{conteudo}</div></>;
   return (
     <>
-    {luzes}
+    {enfeite}
     <a
       href={whats(c.mensagem)}
       target="_blank"

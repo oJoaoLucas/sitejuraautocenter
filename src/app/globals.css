@@ -135,3 +135,9 @@ html[data-menu-aberto="true"] [aria-label="Aviso de cookies"] {
   .pisca-pisca .luz-2 { animation: pisca 2.4s ease-in-out 1.2s infinite; }
   .pisca-pisca .luz-3 { animation: pisca 2.4s ease-in-out 1.8s infinite; }
 }
+
+/* Onda de verão (componente OndaVerao): desliza um período do desenho, sem emenda. */
+@keyframes onda { to { transform: translateX(-56px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .onda-verao svg { animation: onda 6s linear infinite; }
+}

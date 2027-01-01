@@ -94,3 +94,13 @@ export function Stars({ className = "size-4" }: P) {
     </span>
   );
 }
+
+/** Sol da faixa de janeiro. */
+export function SolIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+      <circle cx="12" cy="12" r="4.6" fill="currentColor" stroke="none" />
+      <path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9" />
+    </svg>
+  );
+}

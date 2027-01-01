@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { celularLink, cta, site } from "@/lib/site";
 import { ArrowIcon, ChevronIcon, PhoneIcon, WhatsAppIcon } from "./icons";
-import { useNatal } from "./promo";
+import { useLogoDaEpoca } from "./promo";
 
 /* Serviços ficam agrupados no menu "Serviços"; Pneus tem destaque próprio. */
 const servicos = [
@@ -30,7 +30,7 @@ const LINK_NAV = "group relative py-1 text-sm font-medium whitespace-nowrap text
 const SUBLINHADO = "absolute inset-x-0 bottom-0 h-0.5 origin-left skew-jura scale-x-0 bg-jura transition-transform duration-300 ease-jura group-hover:scale-x-100 group-aria-[current=page]:scale-x-100";
 
 export function Header() {
-  const natal = useNatal();
+  const logo = useLogoDaEpoca();
   const [preso, setPreso] = useState(false);
   const [aberto, setAberto] = useState(false);
   const sentinela = useRef<HTMLDivElement>(null);
@@ -135,7 +135,7 @@ export function Header() {
             {/* Logo "uniforme" do Brand Book v2 (pneu branco, JURA vermelho):
                 feito pra fundo escuro, vale sobre a foto e no header preso. */}
             <Foto
-              src={natal ? "/logo/jura-uniforme-natal.png" : "/logo/jura-uniforme.png"}
+              src={logo}
               alt={site.nome}
               width={1200}
               height={521}

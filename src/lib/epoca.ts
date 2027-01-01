@@ -1,6 +1,6 @@
 /**
- * Calendário de fim de ano do site (dono, 28/11/2026): a faixa do topo, a primeira tela, o logo com gorro
- * e o checklist de viagem trocam sozinhos pela data, como a Black November. Passou da última data, o site
+ * Calendário de campanhas do site (dono, 28/11/2026): a faixa do topo, o logo (gorro no Natal, óculos de sol
+ * em janeiro), o enfeite abaixo da faixa e o checklist de viagem trocam sozinhos pela data, como a Black November. Passou da última data, o site
  * volta ao normal sem publicar de novo. Sem preço; "parcela no cartão" pode, "sem juros" nunca.
  * Plano: cofre, "Jura — Site no Natal 2026 (plano de estilo)".
  */
@@ -8,8 +8,10 @@
 /** Texto pronto do WhatsApp em dezembro. "Vim pelo site" mantém a origem; o Jurinha deve reconhecer "REVISÃO DE FIM DE ANO" (trilho de serviço). */
 export const MENSAGEM_REVISAO = "Olá! Vim pelo site e quero fazer a REVISÃO DE FIM DE ANO do meu carro antes de viajar.";
 export const MENSAGEM_VOLTA = "Olá! Vim pelo site. Voltei de viagem e quero conferir o alinhamento e os pneus do carro.";
+/** "Vai viajar?" de janeiro: a mesma da página /revisao. Não escrever "revisar antes de viajar": o Jurinha responde com o texto de dezembro. */
+export const MENSAGEM_ANTES_DA_VIAGEM = "Olá! Vim pelo site e queria fazer uma revisão no meu carro.";
 
-export type IdCampanha = "black" | "viagem" | "ultima-semana" | "natal" | "festas" | "fechado" | "fechado-2027" | "ano-novo" | "volta";
+export type IdCampanha = "black" | "viagem" | "ultima-semana" | "natal" | "festas" | "fechado" | "fechado-2027" | "volta" | "viajar";
 
 export type Campanha = {
   id: IdCampanha;
@@ -27,8 +29,8 @@ export type Campanha = {
   botao: string | null;
   /** Mensagem pronta do WhatsApp do botão. */
   mensagem: string | null;
-  /** Clima de Natal (floco na faixa, gorro no logo). */
-  natal: boolean;
+  /** Enfeites: Natal (floco, gorro, pisca-pisca), verão (sol, óculos, onda) ou nenhum. */
+  clima: "natal" | "verao" | null;
   /** Frase com data marcada: só aparece depois que o aparelho confere o dia (o HTML do build sai sem ela). */
   datada?: boolean;
 };
@@ -43,7 +45,7 @@ export const campanhas: readonly Campanha[] = [
     textoCurto: "em pneus",
     botao: "Pedir preço",
     mensagem: "Quero o preço do pneu da Black November",
-    natal: false,
+    clima: null,
   },
   {
     id: "viagem",
@@ -54,7 +56,7 @@ export const campanhas: readonly Campanha[] = [
     textoCurto: "revisa antes",
     botao: "Pedir revisão",
     mensagem: MENSAGEM_REVISAO,
-    natal: true,
+    clima: "natal",
   },
   {
     id: "ultima-semana",
@@ -65,7 +67,7 @@ export const campanhas: readonly Campanha[] = [
     textoCurto: "antes do Natal",
     botao: "Pedir revisão",
     mensagem: MENSAGEM_REVISAO,
-    natal: true,
+    clima: "natal",
   },
   {
     id: "natal",
@@ -76,7 +78,7 @@ export const campanhas: readonly Campanha[] = [
     textoCurto: "do Jura pra você",
     botao: null,
     mensagem: null,
-    natal: true,
+    clima: "natal",
   },
   {
     /* Recesso de 31/12 a 02/01. Vale até a loja fechar na quarta, 30/12, às 17h30. */
@@ -88,7 +90,7 @@ export const campanhas: readonly Campanha[] = [
     textoCurto: "revisa até 30",
     botao: "Pedir revisão",
     mensagem: MENSAGEM_REVISAO,
-    natal: true,
+    clima: "natal",
     datada: true,
   },
   {
@@ -100,7 +102,7 @@ export const campanhas: readonly Campanha[] = [
     textoCurto: "voltamos 04/01",
     botao: null,
     mensagem: null,
-    natal: true,
+    clima: "natal",
     datada: true,
   },
   {
@@ -112,30 +114,30 @@ export const campanhas: readonly Campanha[] = [
     textoCurto: "voltamos 04/01",
     botao: null,
     mensagem: null,
-    natal: true,
+    clima: "verao",
     datada: true,
   },
   {
-    id: "ano-novo",
-    inicio: "2027-01-04T00:00:00-03:00",
-    fim: "2027-01-07T00:00:00-03:00",
-    titulo: "Feliz 2027",
-    texto: "Obrigado por confiar o seu carro no Jura",
-    textoCurto: "do Jura pra você",
-    botao: null,
-    mensagem: null,
-    natal: true,
-  },
-  {
     id: "volta",
-    inicio: "2027-01-07T00:00:00-03:00",
-    fim: "2027-01-21T00:00:00-03:00",
+    inicio: "2027-01-04T00:00:00-03:00",
+    fim: "2027-01-18T00:00:00-03:00",
     titulo: "Voltou de viagem?",
     texto: "Confere alinhamento e pneus depois da estrada",
     textoCurto: "confere o carro",
     botao: "Pedir revisão",
     mensagem: MENSAGEM_VOLTA,
-    natal: false,
+    clima: "verao",
+  },
+  {
+    id: "viajar",
+    inicio: "2027-01-18T00:00:00-03:00",
+    fim: "2027-02-01T00:00:00-03:00",
+    titulo: "Vai viajar?",
+    texto: "Confere pneu, freio e suspensão antes de sair",
+    textoCurto: "revisa antes",
+    botao: "Pedir revisão",
+    mensagem: MENSAGEM_ANTES_DA_VIAGEM,
+    clima: "verao",
   },
 ];
 
@@ -149,9 +151,18 @@ export function ehViagem(id: IdCampanha | null): boolean {
   return id === "viagem" || id === "ultima-semana" || id === "festas";
 }
 
-/** Logo com gorro: de 01/12 até 06/01. */
+function clima(id: IdCampanha | null): Campanha["clima"] {
+  return campanhas.find((c) => c.id === id)?.clima ?? null;
+}
+
+/** Logo com gorro: de 01/12 até 31/12. */
 export function ehNatal(id: IdCampanha | null): boolean {
-  return id !== null && (campanhas.find((c) => c.id === id)?.natal ?? false);
+  return clima(id) === "natal";
+}
+
+/** Logo com óculos de sol: de 01/01 até 31/01. */
+export function ehVerao(id: IdCampanha | null): boolean {
+  return clima(id) === "verao";
 }
 
 function hostLocal(host: string): boolean {
